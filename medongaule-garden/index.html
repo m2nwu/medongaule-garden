@@ -374,7 +374,7 @@ const POND = { x: -196, z: 452, rx: 46, rz: 26 };   // the reservoir at the vall
 const STATIONS = [
   { id: 'H', name: '마름모 정원',      x: -80, z: 292, r: 46 },
   { id: 'P', name: '석조 파빌리온',    x: 50,  z: 322, r: 30 },
-  { id: 'G', name: '원형 극장',        x: 10,  z: 226, r: 32 },
+  { id: 'G', name: '어린왕자 정원',    x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
   { id: 'C', name: '테라코타 원형관',  x: 94,  z: 72,  r: 25 },
@@ -1091,6 +1091,55 @@ Object.assign(BUILD, {
   }
 });
 
+/* ---------------- third round: from the walk-through videos (see notes in the repo) ---------------- */
+Object.assign(M_, {
+  trav: [lin('#A8452E'), lin('#B4503A'), lin('#9C3F2A'), lin('#BE5C40')], travTop: lin('#B8573D'), travLine: lin('#7E3220'),
+  steel: lin('#CBD1D4'), rose: [lin('#C8143C'), lin('#E04A6A'), lin('#F2A0B4')], roseLeaf: lin('#2F5A22')
+});
+Object.assign(BUILD, {
+  // G — the Little Prince garden (Pezo von Ellrichshausen): a sunken round room of layered red travertine.
+  //     Eight steps, one per planet in the book, carved with its motifs, fall to a stainless-steel disc that reads
+  //     as water. A low ring wall with rounded ends is cut once for a granite stair; roses all around.
+  G(s) {
+    const P = (r, a, y) => [s.x + Math.cos(a) * r, y, s.z + Math.sin(a) * r];
+    const R0 = 3.4, STEP_W = 1.55, RISE = .42, N = 8, TOP = N * RISE, RW = R0 + N * STEP_W;     // RW: inner face of the wall
+    const DOOR = Math.PI / 2, GAP = .16;                                                         // the cut faces south
+    for (let i = 0; i < 48; i++) { const a0 = i / 48 * 6.2832, a1 = (i + 1) / 48 * 6.2832;      // floor ring around the disc
+      G.triUp(P(0, 0, .02), P(R0, a0, .02), P(R0, a1, .02), M_.trav[i % 2 ? 0 : 3]); }
+    G.ring(s.x, 0, s.z, 2.6, 2.75, .12, M_.travLine, 40);
+    WATERS.push({ type: 'disc', x: s.x, z: s.z, rx: 2.6, rz: 2.6, y: .1 });                        // the steel 'oasis'
+    for (let k = 0; k < N; k++) {
+      const r0 = R0 + k * STEP_W, h = (k + 1) * RISE;
+      const arcs = k >= N - 2 ? [[DOOR + GAP * .6, DOOR - GAP * .6 + 6.2832]] : [[0, 6.2832]];
+      for (const [a0, a1] of arcs) {
+        G.ring(s.x, 0, s.z, r0, r0 + STEP_W, h, M_.trav[k % 4], 64, M_.travTop, a0, a1);
+        G.ring(s.x, h - RISE * .55, s.z, r0 - .015, r0 + .02, .06, M_.travLine, 64, M_.travLine, a0, a1);   // bedding line in the stone
+      }
+      // the planet's motifs, cut into its tread: fox, boa, baobab, rose … read here as little inlaid shapes
+      for (let j = 0; j < 5 + k; j++) { const a = j / (5 + k) * 6.2832 + k * .7; if (Math.abs(((a - DOOR + 9.42) % 6.2832) - 3.14) < GAP + .05) continue;
+        const [bx, , bz] = P(r0 + STEP_W * .55, a, 0); G.box(bx, h + .005, bz, .7, .02, .38, M_.travLine, -a + (j % 3) * .5); }
+    }
+    // the ring wall, with rounded ends at the cut
+    const WT = .7, WH = TOP + 1.0;
+    G.ring(s.x, 0, s.z, RW, RW + WT, WH, M_.trav[2], 72, M_.travTop, DOOR + GAP, DOOR - GAP + 6.2832);
+    for (const e of [-1, 1]) { const [ex, , ez] = P(RW + WT / 2, DOOR + e * GAP, 0); G.cyl(ex, 0, ez, WT / 2, WH, M_.trav[2], 14, M_.travTop); }
+    // granite stair from the lawn up through the cut
+    for (let i = 0; i < 6; i++) { const [gx, , gz] = P(RW + WT + 3.2 - i * .75, DOOR, 0);
+      G.box(gx, (TOP + .2) * (i + 1) / 12, gz, .9, (TOP + .2) * (i + 1) / 6, 3.0, lin('#B9B6AE'), -DOOR); }
+    // grass berm falling away from the wall, planted with roses
+    G.kind = K.LAWN;
+    const RB = RW + WT, RO = RB + 5.5;
+    for (let i = 0; i < 72; i++) { const a0 = i / 72 * 6.2832, a1 = (i + 1) / 72 * 6.2832;
+      G.quad(P(RB, a0, TOP + .3), P(RB, a1, TOP + .3), P(RO, a1, 0), P(RO, a0, 0), C.lawn); }
+    G.kind = K.LEAF;
+    for (let i = 0; i < 190; i++) { const a = rnd() * 6.2832; if (Math.abs(((a - DOOR + 9.42) % 6.2832) - 3.14) < .14) continue;
+      const rr = RB + .6 + rnd() * 2.2, y = (TOP + .3) * (1 - (rr - RB) / (RO - RB)); const [bx, , bz] = P(rr, a, 0);
+      G.v = rnd(); G.blob(bx, y + .3, bz, .45, .35, .45, jitter(M_.roseLeaf, .2), .2, 0);
+      G.blob(bx + .15, y + .62, bz, .24, .18, .24, M_.rose[i % 3], .2, 0); }
+    G.kind = K.STATIC;
+  }
+});
+
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
 G.site = false;
@@ -1515,7 +1564,7 @@ function frame(now) {
   if (window.__garden && window.__garden.snap) { smooth = q; window.__garden.snap = false; }
   smooth += (q - smooth) * (TEST || REDUCE ? 1 : 1 - Math.exp(-dt * 3.2));
   const u = smooth;
-  const [P, T] = camAt(u);
+  const [P, T] = window.__CAM ? [window.__CAM[0].slice(), window.__CAM[1].slice()] : camAt(u);   // headless checks can aim the camera
   P[1] = Math.max(P[1], heightAt(P[0], P[2]) + 2.0);
   // intro: we start further back and higher, and dolly in as the portal opens
   const ii = window.__garden && window.__garden.intro != null ? window.__garden.intro : 1, back = 1 - ii;
