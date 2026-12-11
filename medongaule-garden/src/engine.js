@@ -102,7 +102,7 @@ const STATIONS = [
   { id: 'G', name: '어린왕자 정원',    x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
-  { id: 'C', name: '테라코타 원형관',  x: 94,  z: 72,  r: 25 },
+  { id: 'C', name: '미로',            x: 128, z: 62,  r: 25 },
   { id: 'D', name: '캐노피 파빌리온',  x: 116, z: 120, r: 19 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
@@ -127,9 +127,9 @@ const KEYS = [
   [0.392, [-130, 13, 74],  [-112, 3, 36]],        //    around its western terraces
   [0.418, [-132, 5.2, 36], [-112, 2.4, 20]],      //    across the stream pond to the pavilion on posts
   [0.445, [-90, 30, 8],    [-40, 6, 40]],         //    up over the walls
-  [0.475, [10, 32, 95],    [94, 5, 72]],
-  [0.500, [62, 15, 112],   [94, 5, 72]],          // C  terracotta court
-  [0.525, [124, 11, 98],   [94, 5, 70]],
+  [0.475, [40, 36, 100],   [128, 4, 62]],
+  [0.500, [104, 22, 96],   [128, 3, 62]],         // C  the labyrinth, down into its rings and the pine
+  [0.525, [152, 13, 92],   [128, 5, 60]],
   [0.550, [128, 7, 152],   [116, 2, 120]],        // D  the canopy pavilion
   [0.578, [118.8, 1.8, 134], [114.8, 2.2, 114]],  //    at eye level, looking under the canopy
   [0.608, [150, 18, 140],  [198, 8, 40]],
@@ -865,11 +865,84 @@ Object.assign(BUILD, {
   }
 });
 
+// a Korean black pine (곰솔): a tall leaning trunk and a broad, layered umbrella crown
+function bigPine(x, z, y = 0, h = 13, spread = 6.5) {
+  G.kind = K.TRUNK;
+  const segs = 5; let px = x, pz = z, py = y; const lean = rnd() * 6.283;
+  for (let i = 0; i < segs; i++) { const sh = h * .62 / segs, nx = px + Math.cos(lean) * .35 * (i % 2 ? 1 : .4), nz = pz + Math.sin(lean) * .35 * (i % 2 ? 1 : .4);
+    G.box((px + nx) / 2, py + sh / 2, (pz + nz) / 2, .75 - i * .08, sh + .1, .75 - i * .08, lin('#4A3426')); px = nx; pz = nz; py += sh; }
+  G.kind = K.PINE;
+  const layers = [[0, 1, .9], [1.6, .82, .8], [3.0, .6, .7], [4.1, .34, .6]];
+  for (const [dy, k, th] of layers) for (let j = 0; j < 5; j++) {
+    const a = j / 5 * 6.283 + dy, rr = spread * k * (j ? .55 : 0);
+    G.blob(px + Math.cos(a) * rr, py + dy + .6, pz + Math.sin(a) * rr, spread * k * (j ? .55 : .75), th * 1.3, spread * k * (j ? .55 : .75), jitter(j % 2 ? C.pine : C.pine2, .15), .18, 1);
+  }
+  G.kind = K.STATIC;
+}
+Object.assign(BUILD, {
+  // C — the Labyrinth: a great drum of red brick holding nested rings of brick wall, each cut in a different
+  //     place, so the way to the one black pine at the centre keeps turning you back. Round portholes in the
+  //     walls, small courts with water basins, and an inner drum with a single door around the pine and its
+  //     curved red-stone benches.
+  C(s) {
+    const P = (r, a, y) => [s.x + Math.cos(a) * r, y, s.z + Math.sin(a) * r];
+    G.disc(s.x, .1, s.z, 21, 21, M_.floorTerracotta, 64);
+    for (let i = 0; i < 64; i++) { const a = i / 64 * 6.2832; const [bx, , bz] = P(10 + (i % 4) * 2.6, a, 0);    // herringbone hint
+      G.box(bx, .13, bz, 1.6, .02, .5, i % 2 ? M_.brickFloor : M_.brickFloor2, -a + .785); }
+    // outer drum, opened once on the west for the stair, with portholes all round
+    const DOOR0 = Math.PI;
+    G.ring(s.x, 0, s.z, 20.2, 22, 6.2, M_.brick, 72, M_.terracottaTop, DOOR0 + .09, DOOR0 - .09 + 6.2832);
+    for (let i = 0; i < 22; i++) { const a = i / 22 * 6.2832 + .14; if (Math.abs(a - DOOR0) < .2) continue;
+      const [ox, , oz] = P(22.02, a, 0); G.box(ox, 3.9, oz, .1, 1.05, 1.05, M_.dark, -a); }
+    for (let i = 0; i < 5; i++) { const [sx2, , sz2] = P(23 + i * .7, DOOR0, 0); G.box(sx2, .1 + i * .12, sz2, .7, .2 + i * .24, 3, M_.brick, -DOOR0); }
+    // nested rings, each with one or two gaps at shifting angles
+    const RINGS = [[16.2, 17, 5.2, [.6, 3.9]], [12.4, 13.1, 4.6, [2.4]], [8.6, 9.3, 4.1, [5.3, .9]]];
+    for (const [r0, r1, h, gaps] of RINGS) {
+      const g = gaps.slice().sort((a, b) => a - b), cut = .22;
+      for (let k = 0; k < g.length; k++) { const a0 = g[k] + cut, a1 = (k + 1 < g.length ? g[k + 1] : g[0] + 6.2832) - cut;
+        G.ring(s.x, 0, s.z, r0, r1, h, M_.brick, 48, M_.terracottaTop, a0, a1); }
+      for (let i = 0; i < 10; i++) { const a = i / 10 * 6.2832 + r0; if (g.some(x => Math.abs(((a - x + 9.42) % 6.2832) - 3.14) < .35)) continue;
+        const [ox, , oz] = P(r1 + .01, a, 0); G.box(ox, h * .55, oz, .08, .75, .75, M_.dark, -a); }
+    }
+    // radial cross walls make the dead ends
+    for (const [a, ra, rb, h] of [[1.2, 13.1, 16.2, 4.9], [4.6, 13.1, 16.2, 4.9], [3.3, 9.3, 12.4, 4.3], [.1, 9.3, 12.4, 4.3], [2.0, 17, 20.2, 5.6], [5.7, 17, 20.2, 5.6]]) {
+      const [mx, , mz] = P((ra + rb) / 2, a, 0); G.box(mx, h / 2, mz, rb - ra, h, .7, M_.brick, -a, M_.terracottaTop); }
+    // two small courts with round metal basins of water
+    for (const [a, r] of [[2.4, 14.7], [5.8, 18.6]]) { const [wx, , wz] = P(r, a, 0);
+      G.cyl(wx, 0, wz, .75, .8, lin('#3A3A38'), 20); WATERS.push({ type: 'disc', x: wx, z: wz, rx: .62, rz: .62, y: .82 }); }
+    // the inner drum around the pine: one door, gravel bed, a ring of curved red benches
+    const DI = 2.5;
+    G.ring(s.x, 0, s.z, 5.2, 5.9, 3.4, M_.brick, 40, M_.terracottaTop, DI + .2, DI - .2 + 6.2832);
+    G.disc(s.x, .14, s.z, 5.2, 5.2, lin('#8E8A84'), 36);
+    G.ring(s.x, 0, s.z, 3.6, 4.6, .45, M_.seat, 36, lin('#B5573C'), DI + .45, DI - .45 + 6.2832);
+    G.disc(s.x, .2, s.z, 2.2, 2.2, lin('#6F6A62'), 24);
+    bigPine(s.x, s.z, .2, 15, 7);
+    // glass 'beads' set along the walls lead the way at night
+    for (let i = 0; i < 18; i++) { const a = i * .9, r = 10 + (i % 3) * 3.6; const [bx, , bz] = P(r, a, 0); G.blob(bx, 1.1, bz, .14, .14, .14, lin('#F3E9C8'), 0, 0); }
+    G.ring(s.x, 0, s.z, 22, 25.5, .12, C.paving, 48);
+  }
+});
+// the ramp that climbs from the labyrinth along the south side of the Überhaus onto its roof deck
+function uberRamp() {
+  const b = ST.B, rot = -.06, at = frame2(b, rot), YT = 6.6, z = 23.5, xa = -88, xb = -6, W = 3.2;
+  const n = 30;
+  for (let i = 0; i < n; i++) {
+    const t0 = i / n, t1 = (i + 1) / n, x0 = xa + (xb - xa) * t0, x1 = xa + (xb - xa) * t1, y = YT * (t0 + t1) / 2;
+    const [cx, cz] = at((x0 + x1) / 2, z);
+    G.box(cx, y - .2, cz, x1 - x0 + .05, .4, W, M_.uSlab, rot, M_.uDeck);
+    for (const e of [-1, 1]) { const [px, pz] = at((x0 + x1) / 2, z + e * (W / 2 - .12)); G.box(px, y + .55, pz, x1 - x0 + .05, 1.1, .24, M_.uSlab, rot); }
+    if (i % 4 === 2 && y > 1.2) G.box(cx, (y - .4) / 2, cz, .7, y - .4, 1.4, M_.uSlab, rot);
+  }
+  const [lx, lz] = at(xb + 2, z - 2.5); G.box(lx, YT - .2, lz, 4.5, .4, 6.5, M_.uSlab, rot, M_.uDeck);       // landing onto the deck
+  return [...at(xa - 4, z), ...at(xb, z)];
+}
+
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
 G.site = false;
 for (const s of STATIONS) if (BUILD[s.id]) { G.kind = K.STATIC; G.v = 0; BUILD[s.id](s); }
-const PATHS = [];
+G.kind = K.STATIC; const RAMP = uberRamp();
+const PATHS = [RAMP];
 const pathDist = (x, z) => { let d = 1e9; for (const [ax, az, bx, bz] of PATHS) { const vx = bx - ax, vz = bz - az, t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = Math.min(d, Math.hypot(x - ax - vx * t, z - az - vz * t)); } return d; };
 // white paths from each station to the promenade, as in the aerial photograph
 for (const s of STATIONS) {
@@ -906,7 +979,7 @@ G.site = false; G.kind = K.STATIC;
   const nearA = (x, z) => Math.hypot((x - 6) / 1.15, z + 6);
   const inForeground = (x, z) => z > 27 && z < 42 && ((x > -16 && x < -2) || (x > 15 && x < 27));
   const inPoolside = (x, z) => z > 12 && z < 36 && x > 28 && x < 46;
-  const blocked = (x, z, pad = 4) => stationDist(x, z) < pad || loopDist(x, z) < LOOP.w / 2 + 3 ||
+  const blocked = (x, z, pad = 4) => stationDist(x, z) < pad || loopDist(x, z) < LOOP.w / 2 + 3 || pathDist(x, z) < 3.5 ||
     Math.hypot((x - POND.x) / (POND.rx + 4), (z - POND.z) / (POND.rz + 4)) < 1;
   // around the main buildings every tree stands on its own: one trunk, one clean crown, never touching a
   // building or another tree's crown
