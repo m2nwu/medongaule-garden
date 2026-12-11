@@ -379,7 +379,7 @@ const STATIONS = [
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
   { id: 'C', name: '미로',            x: 124, z: 62,  r: 25 },
-  { id: 'D', name: '깨달음 열주',      x: 50,  z: 279, r: 19 },
+  { id: 'D', name: '깨달음 열주',      x: 50,  z: 287, r: 15 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
 ];
@@ -395,10 +395,10 @@ const KEYS = [
   [0.118, [10, 8.5, 252],  [10, 0, 226]],         // G  여정, the Little Prince: down the eight red steps
   [0.134, [38, 13, 248],   [10, 1, 226]],
   [0.152, [62, 18, 376],   [50, 3, 350]],
-  [0.166, [50.4, 2.6, 360], [50, 2.2, 334]],      // P  깨달음: up the sleeper path between the wisteria
-  [0.180, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
-  [0.194, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
-  [0.208, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
+  [0.166, [50.4, 2.4, 362], [50, 2.2, 334]],      // P  깨달음: up the granite stair onto the paved axis
+  [0.180, [50, 1.8, 340],  [50, 2.4, 320]],       //    between the two standing stones to the box's door
+  [0.194, [50, 2.2, 316],  [50, 2.4, 296]],       //    through the box and out toward the canopy
+  [0.208, [52.4, 1.8, 299], [48.8, 2.2, 281]],    // D  under the canopy, where the mirrors lose you
   [0.226, [124, 11, 298],  [100, 2, 272]],        // S2 대한민국 이야기 — the turtle ship in its grasses
   [0.244, [140, 6, 350],   [132, 3, 318]],        // S1 선비의 갓: two 반송 open their arms, the black brim beyond
   [0.258, [134, 2.4, 327], [131, 3.2, 316]],      //    in the shade under its brim
@@ -1191,29 +1191,46 @@ function uberRamp() {
   return [...at(xa - 4, z), ...at(xb, z)];
 }
 
-// P — 깨달음 / 대웅전: the photographed stone pavilion keeps its court; the videos add the way in and the two pagodas.
-//     You climb on concrete railway sleepers between rows of twisted wisteria posts (a life's journey), then stand in
-//     a court of decomposed-granite sand before two great standing stones, 석가탑 in pale granite and 다보탑 in a
-//     darker stone, set either side of the axis that leads to the pavilion's door.
+// P — 깨달음 / 대웅전, as the walk-through video (yF0HgPz4l_Y) shows it: you climb a broad stair of granite slabs
+//     between planting, then walk a straight crazy-paved path across a court of decomposed granite. Two rough standing
+//     stones (석가탑 and 다보탑) flank the path; it runs on through the door of the rough stone box and out the other side
+//     to the mirrored canopy (D). Around the court the wisteria grows over a covered walk floored with concrete sleepers.
 { const P0 = BUILD.P;
   BUILD.P = s => {
     P0(s);
-    const sand = lin('#D8C9A6');
-    G.box(s.x, .12, s.z + 12, 22, .06, 10, sand);
-    const stone = (x, z, h, w, col, tilt) => { G.kind = K.ROCK;
-      G.box(x, h / 2, z, w, h, w * .7, col, tilt);
-      G.blob(x, h - .1, z, w * .52, .55, w * .38, col, .12, 1);
-      G.box(x, .25, z, w + .9, .5, w * .7 + .9, lin('#BDB6A6'), tilt); G.kind = K.STATIC; };
-    stone(s.x - 6.5, s.z + 11, 6.2, 2.0, lin('#C9C3B6'), .08);     // 석가탑 — granite
-    stone(s.x + 6.5, s.z + 11, 5.4, 2.2, lin('#8A857C'), -.12);    // 다보탑 — darker stone
-    // the sleeper path, climbing gently out of the court to the south between two wisteria rows
-    for (let i = 0; i < 18; i++) { const z = s.z + 22.5 + i * 1.05, y = .14;
-      G.box(s.x + (hash(i, 3) - .5) * .25, y, z, 2.6, .18, .55, lin('#A7A39A'), (hash(i, 7) - .5) * .06); }
-    for (const e of [-1, 1]) for (let i = 0; i < 7; i++) { const x = s.x + e * 3.4, z = s.z + 23 + i * 2.7;
-      G.kind = K.TRUNK; for (let k = 0; k < 4; k++) G.box(x + Math.sin(k * 1.7 + i) * .12, .4 + k * .75, z + Math.cos(k * 1.3 + i) * .1, .22, .8, .22, lin('#6B5A48'), k * .6);
-      G.kind = K.STATIC; G.box(x - e * .6, 3.15, z, 1.6, .14, .18, lin('#6B5A48'));
-      G.kind = K.LEAF; G.v = rnd(); G.blob(x - e * .7, 3.35, z, 1.15, .38, 1.5, jitter(lin('#5E8A35'), .2), .25, 0);
-      for (const dz of [-.7, .5]) G.blob(x - e * (.4 + rnd() * .8), 2.75, z + dz, .16, .42, .16, jitter(lin('#9A88D6'), .15), .2, 0); G.kind = K.STATIC; }
+    // the crazy-paved axis from the stair to the box's door
+    for (let i = 0; i < 70; i++) { const z = s.z + 4 + rnd() * 18, x = s.x + (rnd() - .5) * 2.4;
+      G.box(x, .15, z, .6 + rnd() * .5, .05, .5 + rnd() * .5, i % 3 ? M_.flag : lin('#A9A396'), rnd() * 3); }
+    // the two standing stones: tall, rough, irregular monoliths
+    const mono = (x, z, h, w, col) => { G.kind = K.ROCK;
+      for (let k = 0; k < 4; k++) { const t = k / 3, ww = w * (1 - t * .25);
+        G.blob(x + (hash(x, k) - .5) * .25, h * (.12 + t * .76), z + (hash(z, k) - .5) * .2, ww * .55, h * .2, ww * .4, jitter(col, .12), .3, 1); }
+      G.kind = K.STATIC; };
+    mono(s.x - 5.5, s.z + 12, 5.6, 1.9, lin('#9A958A'));
+    mono(s.x + 5.5, s.z + 13, 5.0, 2.1, lin('#8A857C'));
+    // the wisteria walks: a second row of posts outside each pergola, slats across, sleepers underfoot
+    for (const [ax, az, bx, bz, ox, oz] of [[-17, -14, -17, 14, -3, 0], [17, -14, 17, 14, 3, 0], [-17, -14, 17, -14, 0, -3]]) {
+      const L = Math.hypot(bx - ax, bz - az), n = Math.round(L / 3.6), r = Math.atan2(-(bz - az), bx - ax);
+      for (let i = 0; i <= n; i++) { const x = s.x + ax + ox + (bx - ax) * i / n, z = s.z + az + oz + (bz - az) * i / n;
+        G.kind = K.TRUNK; G.box(x, 1.6, z, .3, 3.2, .3, lin('#8E8A82')); G.kind = K.STATIC; }
+      for (let i = 0; i <= L / 1.2; i++) { const t = i / (L / 1.2), x = s.x + ax + ox / 2 + (bx - ax) * t, z = s.z + az + oz / 2 + (bz - az) * t;
+        G.box(x, 3.32, z, .12, .1, 3.6, M_.post, r + 1.5708); }
+      for (let i = 0; i < L / .9; i++) { const t = (i + .5) / (L / .9), x = s.x + ax + ox / 2 + (bx - ax) * t, z = s.z + az + oz / 2 + (bz - az) * t;
+        G.box(x, .16, z, 2.4, .12, .4, lin('#B1ADA3'), r + 1.5708); }
+      G.kind = K.LEAF;
+      for (let i = 0; i < L / 2; i++) { const t = (i + .5) / (L / 2), x = s.x + ax + ox + (bx - ax) * t, z = s.z + az + oz + (bz - az) * t;
+        G.v = rnd(); G.blob(x, 3.45, z, 1.1, .4, 1.4, jitter(lin('#5E8A35'), .2), .25, 0);
+        if (i % 2) G.blob(x, 2.75, z, .18, .45, .18, jitter(lin('#9A88D6'), .15), .2, 0); }
+      G.kind = K.STATIC;
+    }
+    // the broad granite stair you arrive by, with planting either side
+    for (let i = 0; i < 12; i++) { const z = s.z + 23 + i * 1.15;
+      G.box(s.x, .14, z, 4.6 + (hash(i, 1) - .5) * .4, .16, 1.0, lin('#C2BDB2'), (hash(i, 2) - .5) * .03); }
+    G.kind = K.LEAF;
+    for (let i = 0; i < 60; i++) { const e = i % 2 ? 1 : -1, z = s.z + 23 + rnd() * 13, x = s.x + e * (3 + rnd() * 3); G.v = rnd();
+      G.blob(x, .4, z, .5, .4, .5, jitter(lin('#6E8F3E'), .2), .2, 0);
+      if (i % 3 === 0) G.blob(x, .75, z, .18, .18, .18, [M_.flowerA, M_.flowerB, M_.flowerC][i % 3], .2, 0); }
+    G.kind = K.STATIC;
   };
 }
 
