@@ -103,7 +103,7 @@ const STATIONS = [
   { id: 'G', name: '여정 (어린왕자)',  x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
-  { id: 'C', name: '미로',            x: 124, z: 62,  r: 21 },
+  { id: 'C', name: '미로',            x: 124, z: 62,  r: 24 },
   { id: 'D', name: '깨달음 열주',      x: 50,  z: 279, r: 19 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
@@ -125,8 +125,8 @@ const KEYS = [
   [0.194, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
   [0.208, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
   [0.226, [124, 11, 298],  [100, 2, 272]],        // S2 대한민국 이야기 — the turtle ship in its grasses
-  [0.244, [152, 9, 344],   [132, 3, 318]],        // S1 the scholar's black hat behind its two pines
-  [0.258, [132, 1.8, 335], [132, 2.2, 320]],      //    at its narrow door
+  [0.244, [140, 6, 350],   [132, 3, 318]],        // S1 선비의 갓: two 반송 open their arms, the black brim beyond
+  [0.258, [134, 2.4, 327], [131, 3.2, 316]],      //    in the shade under its brim
   [0.274, [192, 8, 304],   [168, 1, 280]],        // S3 the stone terraces of the morning calm
   [0.292, [202, 10, 254],  [182, 1, 236]],        // S4 the war: red stone, broken pines
   [0.310, [190, 2.2, 202], [168, 2.6, 184]],      // S5 among the poles of the refugees' road
@@ -987,7 +987,7 @@ function uberRamp() {
    From the sign at the start of the sequence: 1 선비의 나라, 2 불굴의 정신, 3 고요한 아침의 나라, 4 고난의 시대,
    5 피난길, 6 극복의 시대, 7 한강의 기적, 8 번영의 시대 (ending by FATI / the Überhaus). Positions are estimated:
    the order and the materials come from the walk-through videos, the exact plan does not. */
-Object.assign(M_, { shingle: lin('#6F7275'), shingle2: lin('#85888A'), redStone: lin('#B8332A'), redStone2: lin('#D0463A'),
+Object.assign(M_, { shingle: lin('#6F7275'), shingle2: lin('#7E8183'), redStone: lin('#B8332A'), redStone2: lin('#D0463A'),
   hull: lin('#5C5852'), hull2: lin('#6E6960'), reed: lin('#C9B27A'), reed2: lin('#B49A62'), pole: lin('#3A3633'), mosaic: lin('#9C8A70') });
 Object.assign(BUILD, {
   // 1 선비의 나라 — a drum clad in grey diagonal shingles under a broad brim, shaped like a scholar's 갓 hat, with a
@@ -1136,9 +1136,9 @@ Object.assign(M_, { steelCol: lin('#C7CDD1'), steelTop: lin('#E4E8EA'), blackSto
 Object.assign(BUILD, {
   // 미로 — six circles of red brick overlapping round a seventh, four ways in, a black pine where they all meet
   C(s) {
-    const R = 10.5, d = 7.2, WT = .7, H = 5.2, ENT = [0, 1, 3, 4];
+    const R = 9.2, d = 6.6, WT = .7, H = 5.2, ENT = [0, 1, 3, 4];
     const ctr = k => [s.x + Math.cos(k * 1.0472 + .3) * d, s.z + Math.sin(k * 1.0472 + .3) * d];
-    G.disc(s.x, .1, s.z, d + R, d + R, M_.floorTerracotta, 64);
+    G.disc(s.x, .1, s.z, 19.2, 19.2, M_.floorTerracotta, 64);
     for (let k = 0; k < 6; k++) {
       const [cx, cz] = ctr(k), out = k * 1.0472 + .3;                       // outward direction of this circle
       // gaps: an entrance on the outside for four of them, and inner gaps that keep the routes different
@@ -1152,8 +1152,6 @@ Object.assign(BUILD, {
       }
       for (let i = 0; i < 7; i++) { const a = out - 1.2 + i * .4; if (gaps.some(x => Math.abs(((a - x + 9.42) % 6.2832) - 3.14) < .3)) continue;
         G.box(cx + Math.cos(a) * (R + .01), H * .5, cz + Math.sin(a) * (R + .01), .08, .8, .8, M_.dark, -a); }
-      if (ENT.includes(k)) { const ea = out + (k % 2 ? .5 : -.5);
-        for (let j = 0; j < 4; j++) G.box(cx + Math.cos(ea) * (R + .8 + j * .6), .1 + j * .12, cz + Math.sin(ea) * (R + .8 + j * .6), .6, .2 + j * .24, 2.6, M_.brick, -ea); }
     }
     // the meeting place: a low drum with one door, curved benches, and the pine
     const DI = 2.0;
@@ -1163,7 +1161,7 @@ Object.assign(BUILD, {
     bigPine(s.x, s.z, .2, 15, 6.5);
     for (const [a, r] of [[1.1, 12], [4.2, 13.5]]) { const wx = s.x + Math.cos(a) * r, wz = s.z + Math.sin(a) * r;
       G.cyl(wx, 0, wz, .75, .8, lin('#3A3A38'), 20); WATERS.push({ type: 'disc', x: wx, z: wz, rx: .62, rz: .62, y: .82 }); }
-    G.ring(s.x, 0, s.z, d + R + .2, d + R + 3.4, .12, C.paving, 64);
+    G.ring(s.x, 0, s.z, 20.1, 23.4, .12, C.paving, 64);
   },
   // 자유 — a square of stone panels, each cast with its own texture, and twelve marble figures standing
   //        shoulder to shoulder round it like the dancers at the end of Zorba the Greek
@@ -1288,6 +1286,68 @@ Object.assign(BUILD, {
     G.quad(P(-L / 2, -B / 2, 0), P(-L / 2, 0, H), P(L / 2, 0, H), P(L / 2, -B / 2, 0), crystal);
     G.quad(P(L / 2, B / 2, 0), P(L / 2, 0, H), P(-L / 2, 0, H), P(-L / 2, B / 2, 0), crystal);
     G.box(s.x, y + .05, s.z, 9, .1, 6, M_.sand, rot);
+  }
+});
+
+/* ---------------- fifth round: SPACE's own words on 미로, 선비의 갓, 거북선 ----------------
+   미로 stands as a simple, self-contained cylinder with four equal doors; inside, the six circles fight it out.
+   선비의 갓 covers the sky, wrapping a small hill in deep shade; 거북선 is closed to the world and wide open to the sky. */
+{ const C0 = BUILD.C;
+  BUILD.C = s => {
+    C0(s);
+    const R0 = 19.2, R1 = 20.1, H = 6.0;
+    for (let k = 0; k < 4; k++) { const a0 = k * 1.5708 + .785 + .09, a1 = (k + 1) * 1.5708 + .785 - .09;
+      G.ring(s.x, 0, s.z, R0, R1, H, M_.brick, 30, M_.terracottaTop, a0, a1); }
+    for (let k = 0; k < 4; k++) { const a = k * 1.5708 + .785, [lx, lz] = [Math.cos(a), Math.sin(a)];
+      G.box(s.x + lx * (R1 + .05), H - .5, s.z + lz * (R1 + .05), .1, 1, 2.2, M_.terracottaTop, -a);                   // lintel line
+      for (let j = 0; j < 4; j++) G.box(s.x + lx * (R1 + .7 + j * .6), .1 + j * .1, s.z + lz * (R1 + .7 + j * .6), .6, .2 + j * .2, 2.6, M_.brick, -a); }
+    for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832 + .13; if (Math.abs(((a - .785) % 1.5708 + 1.5708) % 1.5708 - .785) > .6) continue;
+      G.box(s.x + Math.cos(a) * (R1 + .01), 3.6, s.z + Math.sin(a) * (R1 + .01), .08, .9, .9, M_.dark, -a); }
+  };
+}
+Object.assign(BUILD, {
+  // 선비의 갓 — a black brim held over a small grassy hill on slender posts, an opening at its crown above a round dark basin
+  S1(s) {
+    G.kind = K.LAWN;
+    for (let i = 0; i < 40; i++) { const a0 = i / 40 * 6.2832, a1 = (i + 1) / 40 * 6.2832;
+      for (const [r0, r1, h0, h1] of [[0, 5, 1.5, 1.3], [5, 9, 1.3, .6], [9, 12.5, .6, 0]])
+        G.quad([s.x + Math.cos(a0) * r0, h0, s.z + Math.sin(a0) * r0], [s.x + Math.cos(a1) * r0, h0, s.z + Math.sin(a1) * r0],
+               [s.x + Math.cos(a1) * r1, h1, s.z + Math.sin(a1) * r1], [s.x + Math.cos(a0) * r1, h1, s.z + Math.sin(a0) * r1], C.lawn); }
+    G.kind = K.STATIC;
+    const Y = 4.6, black = lin('#1F2023'), black2 = lin('#2B2C2F');
+    for (let i = 0; i < 9; i++) { const a = i / 9 * 6.2832 + .2, r = 7.6, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, y0 = .6 * (1 - (r - 9) / 3.5);
+      G.cyl(x, .3, z, .16, Y - .3, black2, 8); }
+    G.ring(s.x, Y, s.z, 2.4, 11.5, .3, black, 64, black2);                    // the brim
+    G.ring(s.x, Y + .3, s.z, 2.4, 3.6, 1.6, black, 40, black2);                // the crown, open at its top
+    G.cyl(s.x, 1.3, s.z, 2.0, .45, black2, 32); WATERS.push({ type: 'disc', x: s.x, z: s.z, rx: 1.8, rz: 1.8, y: 1.77 });
+    for (const e of [-1, 1]) { const x = s.x + e * 5.6, z = s.z + 15.5;      // the two 반송 that open their arms at the path's head
+      G.kind = K.TRUNK; for (let k = 0; k < 5; k++) { const a = k * 1.256; G.box(x + Math.cos(a) * .5, 1.0, z + Math.sin(a) * .5, .25, 2.0, .25, lin('#7A4A30'), a); }
+      G.kind = K.PINE; G.blob(x, 3.0, z, 2.8, 1.5, 2.8, jitter(C.pine2, .1), .15, 1); G.blob(x, 3.9, z, 2.0, 1.0, 2.0, jitter(C.pine, .1), .15, 1); G.kind = K.STATIC; }
+    for (let i = 0; i < 9; i++) G.box(s.x, .1, s.z + 14 - i * .9, 1.8, .14, .6, lin('#2E2F31'));
+  },
+  // 불굴의 정신 — 거북선: a long boat-shaped enclosure of concrete cast with the diagonal plates of the ship's armour,
+  //   closed to the outside, open to the sky; a narrow door at the stern, a stair down inside, a walk along its rim,
+  //   and tall grasses all around moving like waves
+  S2(s) {
+    const rot = -.45, at = frame2(s, rot), A = 15, B = 6.5, H = 5.2, N = 64;
+    const P = (t, k, y) => { const [x, z] = at(Math.cos(t) * A * k, Math.sin(t) * B * k); return [x, y, z]; };
+    for (let i = 0; i < N; i++) {
+      const t0 = i / N * 6.2832, t1 = (i + 1) / N * 6.2832;
+      if (Math.abs(t0 - Math.PI) < .14) continue;                                   // the door at the stern
+      const h0 = H * (.62 + .38 * Math.abs(Math.sin(t0))), h1 = H * (.62 + .38 * Math.abs(Math.sin(t1)));   // a hull: high amidships, low at bow and stern
+      for (let b = 0; b < 8; b++) { const f0 = b / 8, f1 = (b + 1) / 8, col = ((i - b) % 4 + 4) % 4 < 2 ? M_.shingle2 : M_.shingle;
+        G.quad(P(t0, 1, h0 * f0), P(t0, 1, h0 * f1), P(t1, 1, h1 * f1), P(t1, 1, h1 * f0), col);         // outside, in diagonal courses
+        G.quad(P(t1, .9, h1 * f0), P(t1, .9, h1 * f1), P(t0, .9, h0 * f1), P(t0, .9, h0 * f0), M_.concrete); }
+      G.quad(P(t0, .9, h0), P(t0, 1, h0), P(t1, 1, h1), P(t1, .9, h1), M_.concreteTop);
+    }
+    { const [x, z] = at(-A + .4, 0); G.box(x, 1.2, z, .9, 2.4, 1.0, M_.dark, rot); }
+    for (let k = 0; k < 7; k++) { const [x, z] = at(-A * .82 + k * 1.1, 0); G.box(x, -.1 + (7 - k) * .02, z, 1.0, .2, 2.4, M_.concreteTop, rot); }
+    G.disc(at(0, 0)[0], -.05, at(0, 0)[1], A * .9, B * .9, lin('#B9B3A6'), 48);
+    { const [x, z] = at(A + 1.6, 0); G.box(x, H * .6, z, 2.6, 1.4, 1.8, M_.shingle, rot); const [hx, hz] = at(A + 3, 0); G.box(hx, H * .65, hz, 1.4, 1.2, 1.2, M_.shingle2, rot + .25); }
+    G.kind = K.LEAF; for (let i = 0; i < 220; i++) { const t = rnd() * 6.283, k = 1.15 + rnd() * .9, [x, z] = at(Math.cos(t) * A * k, Math.sin(t) * B * k * 1.4); G.v = rnd();
+      if (Math.abs(Math.cos(t)) > .9 && Math.cos(t) < 0 && Math.abs(Math.sin(t)) < .2) continue;
+      for (let j = 0; j < 3; j++) G.blob(x + (rnd() - .5) * .9, .7, z + (rnd() - .5) * .9, .14, 1.1 + rnd() * .5, .14, jitter(i % 2 ? M_.reed : M_.reed2, .1), .2, 0); }
+    G.kind = K.STATIC;
   }
 });
 
