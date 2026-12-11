@@ -1702,7 +1702,7 @@ G.site = false; G.kind = K.STATIC;
   const soloTree = (x, z, hill) => {
     const conifer = rnd() < (inForeground(x, z) ? (x < 0 ? .7 : .45) : .22);
     const r = conifer ? 2.4 + rnd() * 1.1 : 2.2 + rnd() * 1.6;
-    if (stationDist(x, z) < r + 2.5 || siteDistA(x, z) < r + 2 || crowded(x, z, r)) return false;
+    if (stationDist(x, z) < r + 2.5 || siteDistA(x, z) < r + 2 || crowded(x, z, r) || corridorDist(x, z) < r + 5) return false;
     place(x, z, r);
     const y = heightAt(x, z) - .3;
     if (conifer) {
@@ -1748,7 +1748,7 @@ G.site = false; G.kind = K.STATIC;
   // 2) plantings around each station on the valley floor
   for (const s of STATIONS) if (s.r) scatter(150 * M, () => { const a = rnd() * 6.283, rr = s.r + 5 + Math.pow(rnd(), .8) * 55;
       return [s.x + Math.cos(a) * rr, s.z + Math.sin(a) * rr, 1, false]; },
-    (x, z) => !blocked(x, z) && corridorDist(x, z) >= 7 && nearA(x, z) > 60 && rnd() < (basinN(x, z) < 1 ? .55 : 1));
+    (x, z) => !blocked(x, z) && corridorDist(x, z) >= 10 && nearA(x, z) > 60 && rnd() < (basinN(x, z) < 1 ? .55 : 1));
   // 3) the forest rim that holds the valley
   scatter(2600 * M, () => { const a = rnd() * 6.283, e = 1.0 + Math.pow(rnd(), 1.3) * .9;
       const x = BASIN.cx + Math.cos(a) * BASIN.rx * e, z = BASIN.cz + Math.sin(a) * BASIN.rz * e;
@@ -1767,7 +1767,7 @@ G.site = false; G.kind = K.STATIC;
       for (let gz = BASIN.cz - BASIN.rz - 40; gz <= BASIN.cz + BASIN.rz; gz += STEP) {
         const x = gx + (rnd() - .5) * STEP * .9, z = gz + (rnd() - .5) * STEP * .9;
         if (basinN(x, z) > 1.02 && nearA(x, z) > 60) continue;           // outside the valley floor: the rim pass covers it
-        if (blocked(x, z, 6) || pathDist(x, z) < 4 || corridorDist(x, z) < 8 || siteDistA(x, z) < 6) continue;
+        if (blocked(x, z, 6) || pathDist(x, z) < 4 || corridorDist(x, z) < 10 || siteDistA(x, z) < 6) continue;
         if (rnd() < .12) continue;                                        // a few natural gaps
         tree(x, z, corridorDist(x, z) < 45 ? 1 : 0, false);
       } }
