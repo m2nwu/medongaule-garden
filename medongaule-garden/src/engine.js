@@ -104,7 +104,7 @@ const STATIONS = [
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
   { id: 'C', name: '미로',            x: 124, z: 62,  r: 25 },
-  { id: 'D', name: '깨달음 열주',      x: 50,  z: 287, r: 15 },
+  { id: 'D', name: '깨달음 열주',      x: 50,  z: 307, r: 0 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
 ];
@@ -122,8 +122,8 @@ const KEYS = [
   [0.152, [62, 18, 376],   [50, 3, 350]],
   [0.166, [50.4, 2.4, 362], [50, 2.2, 334]],      // P  깨달음: up the granite stair onto the paved axis
   [0.180, [50, 1.8, 340],  [50, 2.4, 320]],       //    between the two standing stones to the box's door
-  [0.194, [50, 2.2, 316],  [50, 2.4, 296]],       //    through the box and out toward the canopy
-  [0.208, [52.4, 1.8, 299], [48.8, 2.2, 281]],    // D  under the canopy, where the mirrors lose you
+  [0.194, [50, 2.0, 333],  [50, 2.4, 306]],       //    up to the box's door, the canopy straight through it
+  [0.208, [50, 1.7, 313],  [50, 2.2, 298]],       // D  under the canopy, where the mirrors lose you
   [0.226, [124, 11, 298],  [100, 2, 272]],        // S2 대한민국 이야기 — the turtle ship in its grasses
   [0.244, [140, 6, 350],   [132, 3, 318]],        // S1 선비의 갓: two 반송 open their arms, the black brim beyond
   [0.258, [134, 2.4, 327], [131, 3.2, 316]],      //    in the shade under its brim
@@ -675,7 +675,7 @@ Object.assign(BUILD, {
   },
   // D — a white canopy with round openings over round flower beds, segmented square columns and a mirror wall
   D(s) {
-    const rot = .2, at = frame2(s, rot), L = 30, W = 16, Y = 3.6, T = .45;
+    const rot = 0, at = frame2(s, rot), L = 30, W = 16, Y = 3.6, T = .45;
     let [x, z] = at(0, 0); G.box(x, .1, z, L + 4, .2, W + 4, M_.canopy, rot);
     const holes = [[-9.5, 0, 4.3], [0, 0, 4.3], [9.5, 0, 4.3], [-4.75, 8.6, 2.6], [4.75, 8.6, 2.6], [-4.75, -8.6, 2.6], [4.75, -8.6, 2.6], [-15.6, 0, 2.6], [15.6, 0, 2.6]];
     const solid = (lx, lz) => holes.every(([hx, hz, r]) => Math.hypot(lx - hx, lz - hz) > r);
@@ -788,7 +788,7 @@ Object.assign(BUILD, {
   // P — a pavilion of rough stone blocks with a doorway straight through, in a gravel court ringed by wisteria pergolas
   P(s) {
     const W = 10.5, D = 7, H = 4.6, door = 1.9, doorH = 3.1;
-    G.box(s.x, .05, s.z, 44, .1, 44, M_.gravel);
+    G.box(s.x, .05, s.z - 10, 44, .1, 52, M_.gravel);
     G.box(s.x, .14, s.z, W + 3, .1, D + 3, C.paving);
     for (let k = 0; k < 9; k++) G.box(s.x + (rnd() - .5) * .5, .16, s.z + D / 2 + 2.2 + k * 1.6, 2.2 + rnd() * .6, .06, 1.3, M_.flag, rnd() * .4);
     // walls of coursed rough blocks
@@ -813,7 +813,7 @@ Object.assign(BUILD, {
     G.box(s.x, .2 + H + .1, s.z, W, .2, D, M_.rough[3], 0, lin('#BDB6A6'));
     G.box(s.x, .22, s.z, W - 2 * wallT, .04, D - 2 * wallT, lin('#E3DED2'));
     // wisteria pergolas on three sides of the court
-    for (const [ax, az, bx, bz] of [[-17, -14, -17, 14], [17, -14, 17, 14], [-17, -14, 17, -14]]) {
+    for (const [ax, az, bx, bz] of [[-20, -34, -20, 14], [20, -34, 20, 14], [-20, -34, 20, -34]]) {
       const L = Math.hypot(bx - ax, bz - az), n = Math.round(L / 3.6);
       for (let i = 0; i <= n; i++) { const x = s.x + ax + (bx - ax) * i / n, z = s.z + az + (bz - az) * i / n;
         G.box(x, 1.6, z, .32, 3.2, .32, M_.post); }
@@ -934,7 +934,7 @@ function uberRamp() {
     mono(s.x - 5.5, s.z + 12, 5.6, 1.9, lin('#9A958A'));
     mono(s.x + 5.5, s.z + 13, 5.0, 2.1, lin('#8A857C'));
     // the wisteria walks: a second row of posts outside each pergola, slats across, sleepers underfoot
-    for (const [ax, az, bx, bz, ox, oz] of [[-17, -14, -17, 14, -3, 0], [17, -14, 17, 14, 3, 0], [-17, -14, 17, -14, 0, -3]]) {
+    for (const [ax, az, bx, bz, ox, oz] of [[-20, -34, -20, 14, -3, 0], [20, -34, 20, 14, 3, 0], [-20, -34, 20, -34, 0, -3]]) {
       const L = Math.hypot(bx - ax, bz - az), n = Math.round(L / 3.6), r = Math.atan2(-(bz - az), bx - ax);
       for (let i = 0; i <= n; i++) { const x = s.x + ax + ox + (bx - ax) * i / n, z = s.z + az + oz + (bz - az) * i / n;
         G.kind = K.TRUNK; G.box(x, 1.6, z, .3, 3.2, .3, lin('#8E8A82')); G.kind = K.STATIC; }
