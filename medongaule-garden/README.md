@@ -36,3 +36,9 @@ python3 build.py
 
 `src/engine.js`의 `STATIONS` 목록에 각 시설의 위치와 반경이 있고, `BUILD` 객체에 시설별 형태 함수가 있습니다.
 카메라가 들르는 장면은 `KEYS` 목록(스크롤 위치, 카메라 위치, 바라보는 지점)으로 정합니다.
+
+## garden-v2 (영상·자료 리서치 반영)
+
+- 근거 노트: `notes/video-notes.md` (유튜브 12편 + 기사·SPACE 2026.07)
+- 라운드별 변경과 추정 표시: `notes/worklog.md`
+- 헤드리스 확인용: `window.__CAM = [[x,y,z],[tx,ty,tz]]`로 카메라를 직접 지정할 수 있음 (`__TEST` 모드)
