@@ -143,8 +143,10 @@ const KEYS = [
   [0.660, [-130, 13, 74],  [-112, 3, 36]],        //    around its western terraces
   [0.690, [-132, 5.2, 36], [-112, 2.4, 20]],      //    across the stream pond to the pavilion on posts
   [0.720, [-90, 30, 8],    [-40, 6, 40]],         //    up over the walls
-  [0.780, [-40, 16, 46],   [0, 4, 0]],            //    toward the academy
-  [0.835, [44, 12, 38],    [12, 5, 4]],
+  [0.748, [-68, 2.6, 6],   [-50, 4.5, -16]],      // SB through the red pine grove and its stone runnel
+  [0.778, [-10, 18, 24],   [20, 8, -40]],         //    past the academy and up the stone path
+  [0.806, [26, 7.5, -42],  [34, 7, -62]],        // GY 경외암, the hermitage on the hill
+  [0.840, [36, 10, -58],   [10, 2, -2]],          //    looking down from it onto the academy and its pond
   [0.885, [30, 6.5, 12],   [4.5, 9, 3]],          // A  the colonnade pavilion
   [0.915, [13, 2.3, 11.8], [-6, 6, 4]],
   [0.945, [-8, 2.6, 11.5], [-0.5, 7, 3]],
@@ -161,13 +163,13 @@ function camAt(q) {
 }
 const corridor = []; for (let i = 0; i <= 700; i++) { const p = camAt(i / 700)[0]; if (p[1] < 26) corridor.push(p); }
 function corridorDist(x, z) { let m = 1e9; for (const p of corridor) { const d = (p[0] - x) ** 2 + (p[2] - z) ** 2; if (d < m) m = d; } return Math.sqrt(m); }
-function stationDist(x, z) { let d = 1e9; for (const s of STATIONS) if (s.r) d = Math.min(d, Math.hypot(x - s.x, z - s.z) - s.r); return d; }
+function stationDist(x, z, ground) { let d = 1e9; for (const s of STATIONS) if (s.r && !(ground && s.hill)) d = Math.min(d, Math.hypot(x - s.x, z - s.z) - s.r); return d; }
 const siteDist = siteDistA;
 function flatness(x, z) {
   const a = 1 - sstep(1, 20, siteDistA(x, z));
   const b = 1 - sstep(.96, 1.16, basinN(x, z));
   const p = 1 - sstep(1.0, 1.5, Math.hypot((x - POND.x) / POND.rx, (z - POND.z) / POND.rz));
-  const st = 1 - sstep(0, 24, stationDist(x, z));
+  const st = 1 - sstep(0, 24, stationDist(x, z, true));
   return Math.max(a, b, p, st);
 }
 function heightAt(x, z) {
@@ -1062,6 +1064,64 @@ STATIONS.push(
   { id: 'S5', name: '피난길',              x: 176, z: 190, r: 17 },
   { id: 'S7', name: '한강의 기적',         x: 160, z: 140, r: 12 });
 
+/* ---------------- the Korean garden, filled in from the walks (선비들의 풍류 / 한국인의 정신 / 민초들의 삶) ---------------- */
+// stations on the hillside clear the trees but leave the ground as it lies
+STATIONS.push(
+  { id: 'GY', name: '경외암', x: 34, z: -62, r: 9, hill: true },
+  { id: 'SB', name: '경주솔밭', x: -52, z: -14, r: 14, hill: true });
+Object.assign(BUILD, {
+  // 경외암 — the hermitage at the top of the stone path, "the boundary between life and death": a white concrete
+  //   pavilion open on all sides, columns and railing, a round warm floor where the musicians sit
+  GY(s) {
+    const y = heightAt(s.x, s.z), rot = .2, at = frame2(s, rot), L = 9, W = 7;
+    G.box(s.x, y + .3, s.z, L + 3, 1.4, W + 3, lin('#D8D3C8'), rot, lin('#E6E2D8'));
+    const yf = y + 1;
+    for (const [lx, lz] of [[-L / 2, -W / 2], [0, -W / 2], [L / 2, -W / 2], [-L / 2, W / 2], [0, W / 2], [L / 2, W / 2], [-L / 2, 0], [L / 2, 0]]) {
+      const [cx, cz] = at(lx, lz); G.box(cx, yf + 1.7, cz, .55, 3.4, .55, M_.white, rot); }
+    G.box(s.x, yf + 3.6, s.z, L + 1.8, .45, W + 1.8, M_.white, rot, lin('#F2EFE8'));
+    for (const [lx, lz, len, r] of [[0, W / 2, L, 0], [0, -W / 2, L, 0], [-L / 2, 0, W, 1.5708]]) { const [rx, rz] = at(lx, lz);
+      G.box(rx, yf + .95, rz, len, .06, .08, lin('#3A3B3C'), rot + r);
+      for (let k = 0; k <= len / .9; k++) { const t = -len / 2 + k * .9, [qx, qz] = at(lx + (r ? 0 : t), lz + (r ? t : 0)); G.box(qx, yf + .48, qz, .04, .95, .04, lin('#3A3B3C'), rot); } }
+    G.disc(s.x, yf + .03, s.z, 2.6, 2.6, lin('#C97B45'), 32);
+    // the stone path climbing to it from the academy
+    const a0 = [22, -22], a1 = [s.x - 2, s.z + W / 2 + 2];
+    for (let i = 0; i < 22; i++) { const t = i / 21, x = a0[0] + (a1[0] - a0[0]) * t + Math.sin(t * 6) * 2.2, z = a0[1] + (a1[1] - a0[1]) * t;
+      G.box(x, heightAt(x, z) + .12, z, 1.8, .3, .9, M_.wallStone2, Math.atan2(a1[0] - a0[0], a1[1] - a0[1]) + 1.5708); }
+  },
+  // 경주솔밭 — a grove of crooked red pines on bare ground, and a carved stone runnel (like 포석정) winding through
+  SB(s) {
+    for (let i = 0; i < 26; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * (s.r + 2), x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r;
+      redPine(x, z, heightAt(x, z) - .2, 9 + rnd() * 4); }
+    let px = s.x - s.r, pz = s.z - 4;
+    for (let i = 0; i < 40; i++) { const t = i / 39, x = s.x - s.r + t * s.r * 2, z = s.z - 4 + Math.sin(t * 9) * 3.5, y = heightAt(x, z);
+      const r = Math.atan2(-(z - pz), x - px); if (i) { const L = Math.hypot(x - px, z - pz) + .1;
+        G.box((x + px) / 2, y + .12, (z + pz) / 2, L, .3, 1.1, lin('#B7B1A4'), r); G.box((x + px) / 2, y + .28, (z + pz) / 2, L, .02, .45, lin('#6F8A8E'), r); }
+      px = x; pz = z; }
+  }
+});
+// a red pine (적송): a tall reddish trunk that bends once or twice, and small flat clouds of needles near the top
+function redPine(x, z, y, h) {
+  G.kind = K.TRUNK; let px = x, pz = z, py = y; const dir = rnd() * 6.283;
+  for (let i = 0; i < 4; i++) { const sh = h * .7 / 4, k = (i === 1 || i === 3) ? .9 : .25, nx = px + Math.cos(dir + i) * k, nz = pz + Math.sin(dir + i) * k;
+    G.box((px + nx) / 2, py + sh / 2, (pz + nz) / 2, .42 - i * .05, sh + .1, .42 - i * .05, lin('#8A4A30')); px = nx; pz = nz; py += sh; }
+  G.kind = K.PINE;
+  for (let j = 0; j < 4; j++) { const a = j * 1.9 + dir, rr = j ? 1.6 : 0;
+    G.blob(px + Math.cos(a) * rr, py + (j ? -.6 + j * .5 : .4), pz + Math.sin(a) * rr, 2.2 - j * .3, .7, 2.0 - j * .3, jitter(C.pine2, .15), .2, 0); }
+  G.kind = K.STATIC;
+}
+// 남도돌담길: the terraced fields in the Korean garden carry 솟대 — tall bare poles topped with a carved bird
+{ const F0 = BUILD.F;
+  BUILD.F = s => {
+    F0(s);
+    const at = frame2(s, .12);
+    for (let i = 0; i < 16; i++) { const lx = -44 + i * 3.9 + (hash(i, 1) - .5) * 2, lz = 26 + (i % 3) * 7 + hash(i, 2) * 3, [x, z] = at(lx, lz), h = 3.6 + hash(i, 4) * 1.6;
+      G.box(x, h / 2 + .8, z, .1, h, .1, lin('#2B2622'), hash(i, 5) * 3);
+      G.box(x, h + .9, z, .7, .12, .14, lin('#2B2622'), hash(i, 6) * 6); G.box(x + .2, h + 1.05, z, .14, .22, .1, lin('#2B2622'), hash(i, 6) * 6); }
+    for (const [lx, lz] of [[-36, 18], [10, 21]]) { const [x, z] = at(lx, lz); littleTree(x, z, .4, lin('#7A8A3A'));
+      G.kind = K.STATIC; for (let k = 0; k < 9; k++) G.blob(x + (rnd() - .5) * 2.2, 3.3 + rnd() * 1.4, z + (rnd() - .5) * 2.2, .16, .16, .16, lin('#E2701E'), .1, 0); }
+  };
+}
+
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
 G.site = false;
@@ -1071,7 +1131,7 @@ const PATHS = [RAMP];
 const pathDist = (x, z) => { let d = 1e9; for (const [ax, az, bx, bz] of PATHS) { const vx = bx - ax, vz = bz - az, t = clamp(((x - ax) * vx + (z - az) * vz) / (vx * vx + vz * vz)); d = Math.min(d, Math.hypot(x - ax - vx * t, z - az - vz * t)); } return d; };
 // white paths from each station to the promenade, as in the aerial photograph
 for (const s of STATIONS) {
-  if (!s.r || s.id === 'B') continue;
+  if (!s.r || s.id === 'B' || s.hill) continue;
   let best = null;
   for (let i = 0; i < 360; i++) { const a = i / 360 * 6.2832, x = LOOP.cx + Math.cos(a) * LOOP.rx, z = LOOP.cz + Math.sin(a) * LOOP.rz, d = Math.hypot(x - s.x, z - s.z); if (!best || d < best[2]) best = [x, z, d]; }
   const dx = best[0] - s.x, dz = best[1] - s.z, L = Math.hypot(dx, dz) - s.r;
@@ -1539,7 +1599,7 @@ function frame(now) {
   }
 }
 let ft = 1 / 60, fc = 0;
-window.__garden3d = { ok: true, tris: sceneCount / 3, frame: () => frame(performance.now()), setSeason, get season() { return season; }, stations: STATIONS, camAt };
+window.__garden3d = { ok: true, tris: sceneCount / 3, frame: () => frame(performance.now()), setSeason, get season() { return season; }, stations: STATIONS, camAt, heightAt };
 document.documentElement.classList.add('gl-ready');
 if (TEST) frame(performance.now()); else requestAnimationFrame(frame);
 })();
