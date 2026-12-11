@@ -1528,6 +1528,44 @@ BUILD.S7 = s => {
     G.box(x, h / 2, z, 1.8 + hash(i, 4), h, 1.8 + hash(i, 5), M_.mirrorBlack, rot + hash(i, 7) * .3, lin('#2A2E33')); }
 };
 
+// 배스 BATH — the restrooms, half buried: a long bar under a grass roof crossing the circulation, only one face
+//   showing as a classical front of columns and beams with thin reliefs and climbing plants, a cave-like rest room
+//   lit from a big skylight opening at its middle, on the axis of the 대웅전's pergola
+// 페어 PAIR — a thin, crystal-like triangular prism in a clearing cut out of the dark forest, a room for two
+STATIONS.push({ id: 'BA', name: '배스 (화장실)', x: 22, z: 152, r: 20 }, { id: 'PA', name: '페어', x: 236, z: 170, r: 7, hill: true });
+Object.assign(BUILD, {
+  BA(s) {
+    const L = 38, W = 9, H = 4.2, at = frame2(s, 0);
+    G.kind = K.LAWN;
+    // grass roof and the earth banked up against three sides
+    G.box(s.x, H / 2, s.z - .7, L, H, W - 1.4, C.lawn);
+    G.kind = K.STATIC; G.box(s.x, H - .1, s.z + W / 2 - .7, L, .2, 1.4, M_.concrete); G.kind = K.LAWN;
+    const P = (lx, lz, y) => { const [x, z] = at(lx, lz); return [x, y, z]; };
+    G.quad(P(-L / 2, -W / 2, H), P(L / 2, -W / 2, H), P(L / 2 + 2, -W / 2 - 7, 0), P(-L / 2 - 2, -W / 2 - 7, 0), C.lawn);
+    G.quad(P(-L / 2 - 2, -W / 2 - 7, 0), P(-L / 2 - 6, W / 2, 0), P(-L / 2, W / 2, H), P(-L / 2, -W / 2, H), C.lawn);
+    G.quad(P(L / 2, -W / 2, H), P(L / 2, W / 2, H), P(L / 2 + 6, W / 2, 0), P(L / 2 + 2, -W / 2 - 7, 0), C.lawn);
+    G.kind = K.STATIC;
+    // the one open face: columns and beams, reliefs, climbers
+    const zf = s.z + W / 2;
+    G.box(s.x, H - .3, zf + .2, L, .6, .5, M_.concrete, 0, M_.concreteTop);
+    for (let i = 0; i <= 12; i++) { const x = s.x - L / 2 + i * L / 12;
+      G.box(x, (H - .6) / 2, zf + .2, .55, H - .6, .55, M_.concrete);
+      if (i < 12) { G.box(x + L / 24, (H - .6) / 2, zf - .05, L / 12 - .55, H - .6, .1, i === 6 || i === 5 ? M_.dark : lin('#9C998F'));
+        if (i % 2) { G.kind = K.LEAF; G.v = rnd(); G.blob(x + .4, 1.6, zf + .45, .4, 1.4, .25, jitter(lin('#4F7A2E'), .2), .2, 0); G.kind = K.STATIC; } } }
+    G.box(s.x, .06, zf + 3, L + 4, .12, 5, C.paving);
+    G.box(s.x, H + .05, s.z, 6, .12, 4, M_.glass);                                        // the skylight over the rest room
+  },
+  PA(s) {
+    const y = heightAt(s.x, s.z), rot = -1.2, at = frame2(s, rot), L = 6, B = 2.6, H = 5.5;
+    const P = (lx, lz, yy) => { const [x, z] = at(lx, lz); return [x, y + yy, z]; };
+    const crystal = lin('#E8EEF2'), edge = lin('#BFCAD1');
+    for (const e of [-1, 1]) G.quad(P(e * L / 2, -B / 2, 0), P(e * L / 2, B / 2, 0), P(e * L / 2, 0, H), P(e * L / 2, 0, H), edge);
+    G.quad(P(-L / 2, -B / 2, 0), P(-L / 2, 0, H), P(L / 2, 0, H), P(L / 2, -B / 2, 0), crystal);
+    G.quad(P(L / 2, B / 2, 0), P(L / 2, 0, H), P(-L / 2, 0, H), P(-L / 2, B / 2, 0), crystal);
+    G.box(s.x, y + .05, s.z, 9, .1, 6, M_.sand, rot);
+  }
+});
+
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
 G.site = false;
@@ -1550,16 +1588,36 @@ for (const [a, b] of [['G', 'P'], ['G', 'F'], ['C', 'D']]) {
   const p = ST[a], q = ST[b], dx = q.x - p.x, dz = q.z - p.z, D = Math.hypot(dx, dz), L = D - p.r - q.r;
   if (L > 2) { G.box(p.x + dx / D * (p.r + L / 2), .08, p.z + dz / D * (p.r + L / 2), L + 2, .16, 3, M_.promenade, Math.atan2(-dz, dx)); PATHS.push([p.x, p.z, q.x, q.z]); }
 }
-// patterned square stones set into the promenade every few metres
-for (let i = 0; i < 200; i++) {
-  const a = i / 200 * 6.2832, x = LOOP.cx + Math.cos(a) * LOOP.rx, z = LOOP.cz + Math.sin(a) * LOOP.rz;
-  if (stationDist(x, z) < 2) continue;
-  const tx = -Math.sin(a) * LOOP.rx, tz = Math.cos(a) * LOOP.rz;
-  G.box(x, .18, z, 1.5, .05, 1.5, i % 4 ? M_.inlay : lin('#A88F7A'), Math.atan2(-tz, tx) + .7854);
-  G.disc(x, .215, z, .48, .48, lin('#C9C6BE'), 16);
+// 영원 (Eternity) — the ring path itself is a Pezo work: 60 transverse bands framed in precast concrete, each poured
+// with one of ten finishes (polished, brushed, washed, hammered, stamped, pebbled, broken tile …), and a hundred
+// geometric figures in white marble, green and red granite set into the rough concrete
+{
+  const FIN = ['#DCD8CC', '#D2CDBF', '#C9C3B4', '#E2DED3', '#BDB7AA', '#CFC6B1', '#D8D0BE', '#C4BFB3', '#E6E2D8', '#B9B2A3'].map(lin);
+  const N = 60, SUB = 4, ring = (a, d) => [LOOP.cx + Math.cos(a) * (LOOP.rx + d), LOOP.cz + Math.sin(a) * (LOOP.rz + d)];
+  G.kind = K.STATIC;
+  for (let i = 0; i < N; i++) {
+    const col = FIN[Math.floor(hash(i * 1.3, 7) * 10)];
+    for (let k = 0; k < SUB; k++) {
+      const a0 = (i + k / SUB) / N * 6.2832, a1 = (i + (k + 1) / SUB) / N * 6.2832;
+      const [x0, z0] = ring(a0, -LOOP.w / 2), [x1, z1] = ring(a1, -LOOP.w / 2), [x2, z2] = ring(a1, LOOP.w / 2), [x3, z3] = ring(a0, LOOP.w / 2);
+      G.quad([x0, .16, z0], [x3, .16, z3], [x2, .16, z2], [x1, .16, z1], col);
+      G.quad([x3, 0, z3], [x3, .16, z3], [x2, .16, z2], [x2, 0, z2], col);
+    }
+    // the precast frame between bands
+    const a = i / N * 6.2832, [fx, fz] = ring(a, 0), tx = -Math.sin(a) * LOOP.rx, tz = Math.cos(a) * LOOP.rz;
+    G.box(fx, .17, fz, .35, .04, LOOP.w, lin('#A9A496'), Math.atan2(-tz, tx));
+  }
+  const STONE = [lin('#F1EFEA'), lin('#E6E3DC'), lin('#5F7F6A'), lin('#4E6E5A'), lin('#A5483C'), lin('#8E3B32')];
+  for (let i = 0; i < 100; i++) {
+    const a = (i + .5) / 100 * 6.2832, d = (hash(i, 3) - .5) * (LOOP.w - 2.2), [x, z] = ring(a, d);
+    if (stationDist(x, z) < 2) continue;
+    const tx = -Math.sin(a) * LOOP.rx, tz = Math.cos(a) * LOOP.rz, r = Math.atan2(-tz, tx), col = STONE[Math.floor(hash(i, 11) * 6)], kind = i % 4;
+    if (kind === 0) G.disc(x, .19, z, .55, .55, col, 18);
+    else if (kind === 1) G.box(x, .185, z, 1.0, .05, 1.0, col, r + .7854);
+    else if (kind === 2) { const c = Math.cos(r), sn = Math.sin(r), P = (u, v) => [x + u * c + v * sn, .19, z - u * sn + v * c]; G.triUp(P(-.7, -.5), P(.7, -.5), P(0, .7), col); }
+    else G.box(x, .185, z, 1.4, .05, .5, col, r);
+  }
 }
-// the white promenade around the contemporary garden, and the reservoir at the valley mouth
-G.kind = K.STATIC; G.band(LOOP.cx, LOOP.cz, LOOP.rx, LOOP.rz, LOOP.w, 0, .16, M_.promenade, 220);
 WATERS.push({ type: 'disc', x: POND.x, z: POND.z, rx: POND.rx, rz: POND.rz });
 G.band(POND.x, POND.z, POND.rx + 1.2, POND.rz + 1.2, 2.4, 0, .3, M_.granite, 80);
 G.site = false; G.kind = K.STATIC;
