@@ -373,12 +373,12 @@ const POND = { x: -196, z: 452, rx: 46, rz: 26 };   // the reservoir at the vall
 // --- stations: position (m), clearing radius (m), placeholder builder, camera beat ---
 const STATIONS = [
   { id: 'H', name: '마름모 정원',      x: -80, z: 292, r: 46 },
-  { id: 'P', name: '석조 파빌리온',    x: 50,  z: 322, r: 30 },
+  { id: 'P', name: '대웅전 (깨달음)',  x: 50,  z: 322, r: 30 },
   { id: 'G', name: '어린왕자 정원',    x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
   { id: 'C', name: '미로',            x: 128, z: 62,  r: 25 },
-  { id: 'D', name: '캐노피 파빌리온',  x: 116, z: 120, r: 19 },
+  { id: 'D', name: '깨달음 열주',      x: 50,  z: 279, r: 19 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
 ];
@@ -391,9 +391,12 @@ const KEYS = [
   [0.080, [-124, 30, 348], [-80, 0, 292]],        // H  the diamond of marble sculptures
   [0.115, [-80, 1.8, 318], [-80, 2.6, 288]],      //    at eye level on the flagstone path
   [0.145, [-80, 9.5, 294], [-78, 2, 266]],
-  [0.162, [-14, 16, 336],  [50, 3, 322]],
-  [0.180, [50, 1.8, 348],  [50, 2.4, 320]],       // P  the stone pavilion, through its doorway
-  [0.210, [80, 15, 300],   [50, 3, 320]],         //    over its wisteria pergolas
+  [0.158, [-6, 18, 380],  [50, 3, 352]],
+  [0.172, [50.4, 2.6, 364], [50, 2.2, 336]],      // P  up the sleeper path between the wisteria
+  [0.188, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
+  [0.206, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
+  [0.222, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
+  [0.234, [30, 16, 262],   [20, 2, 240]],
   [0.245, [10, 8.5, 252],  [10, 0, 226]],         // G  from the rim, down into the amphitheatre
   [0.272, [-16, 15, 206],  [10, 1, 228]],
   [0.305, [52, 4.2, 186],  [70, 4.6, 165]],       // K  the concrete cube among its terraces
@@ -405,9 +408,7 @@ const KEYS = [
   [0.475, [40, 36, 100],   [128, 4, 62]],
   [0.500, [104, 22, 96],   [128, 3, 62]],         // C  the labyrinth, down into its rings and the pine
   [0.525, [152, 13, 92],   [128, 5, 60]],
-  [0.550, [128, 7, 152],   [116, 2, 120]],        // D  the canopy pavilion
-  [0.578, [118.8, 1.8, 134], [114.8, 2.2, 114]],  //    at eye level, looking under the canopy
-  [0.608, [150, 18, 140],  [198, 8, 40]],
+  [0.575, [150, 18, 140],  [198, 8, 40]],
   [0.640, [198, 3.4, 92],  [198, 8, 14]],         // B  Überhaus, its long elevation
   [0.666, [194.4, 11, 40], [196, 9, 14]],         //    up over the parapet
   [0.696, [186, 8.3, 13.3], [223, 11, 15.5]],     //    on the roof deck among the towers
@@ -1210,6 +1211,32 @@ function uberRamp() {
   }
   const [lx, lz] = at(xb + 2, z - 2.5); G.box(lx, YT - .2, lz, 4.5, .4, 6.5, M_.uSlab, rot, M_.uDeck);       // landing onto the deck
   return [...at(xa - 4, z), ...at(xb, z)];
+}
+
+// P — 깨달음 / 대웅전: the photographed stone pavilion keeps its court; the videos add the way in and the two pagodas.
+//     You climb on concrete railway sleepers between rows of twisted wisteria posts (a life's journey), then stand in
+//     a court of decomposed-granite sand before two great standing stones, 석가탑 in pale granite and 다보탑 in a
+//     darker stone, set either side of the axis that leads to the pavilion's door.
+{ const P0 = BUILD.P;
+  BUILD.P = s => {
+    P0(s);
+    const sand = lin('#D8C9A6');
+    G.box(s.x, .12, s.z + 12, 22, .06, 10, sand);
+    const stone = (x, z, h, w, col, tilt) => { G.kind = K.ROCK;
+      G.box(x, h / 2, z, w, h, w * .7, col, tilt);
+      G.blob(x, h - .1, z, w * .52, .55, w * .38, col, .12, 1);
+      G.box(x, .25, z, w + .9, .5, w * .7 + .9, lin('#BDB6A6'), tilt); G.kind = K.STATIC; };
+    stone(s.x - 6.5, s.z + 11, 6.2, 2.0, lin('#C9C3B6'), .08);     // 석가탑 — granite
+    stone(s.x + 6.5, s.z + 11, 5.4, 2.2, lin('#8A857C'), -.12);    // 다보탑 — darker stone
+    // the sleeper path, climbing gently out of the court to the south between two wisteria rows
+    for (let i = 0; i < 26; i++) { const z = s.z + 22.5 + i * 1.05, y = .14;
+      G.box(s.x + (hash(i, 3) - .5) * .25, y, z, 2.6, .18, .55, lin('#A7A39A'), (hash(i, 7) - .5) * .06); }
+    for (const e of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s.x + e * 3.4, z = s.z + 23 + i * 3.1;
+      G.kind = K.TRUNK; for (let k = 0; k < 4; k++) G.box(x + Math.sin(k * 1.7 + i) * .12, .4 + k * .75, z + Math.cos(k * 1.3 + i) * .1, .22, .8, .22, lin('#6B5A48'), k * .6);
+      G.kind = K.STATIC; G.box(x - e * .6, 3.15, z, 1.6, .14, .18, lin('#6B5A48'));
+      G.kind = K.LEAF; G.v = rnd(); G.blob(x - e * .7, 3.35, z, 1.15, .38, 1.5, jitter(lin('#5E8A35'), .2), .25, 0);
+      for (const dz of [-.7, .5]) G.blob(x - e * (.4 + rnd() * .8), 2.75, z + dz, .16, .42, .16, jitter(lin('#9A88D6'), .15), .2, 0); G.kind = K.STATIC; }
+  };
 }
 
 // the colonnade pavilion's pool (rotated with its site plan)
