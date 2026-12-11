@@ -103,7 +103,7 @@ const STATIONS = [
   { id: 'G', name: '여정 (어린왕자)',  x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
-  { id: 'C', name: '미로',            x: 124, z: 62,  r: 24 },
+  { id: 'C', name: '미로',            x: 124, z: 62,  r: 25 },
   { id: 'D', name: '깨달음 열주',      x: 50,  z: 279, r: 19 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
@@ -892,47 +892,6 @@ function bigPine(x, z, y = 0, h = 13, spread = 6.5) {
   G.kind = K.STATIC;
 }
 Object.assign(BUILD, {
-  // C — the Labyrinth: a great drum of red brick holding nested rings of brick wall, each cut in a different
-  //     place, so the way to the one black pine at the centre keeps turning you back. Round portholes in the
-  //     walls, small courts with water basins, and an inner drum with a single door around the pine and its
-  //     curved red-stone benches.
-  C(s) {
-    const P = (r, a, y) => [s.x + Math.cos(a) * r, y, s.z + Math.sin(a) * r];
-    G.disc(s.x, .1, s.z, 21, 21, M_.floorTerracotta, 64);
-    for (let i = 0; i < 64; i++) { const a = i / 64 * 6.2832; const [bx, , bz] = P(10 + (i % 4) * 2.6, a, 0);    // herringbone hint
-      G.box(bx, .13, bz, 1.6, .02, .5, i % 2 ? M_.brickFloor : M_.brickFloor2, -a + .785); }
-    // outer drum, opened once on the west for the stair, with portholes all round
-    const DOOR0 = Math.PI;
-    G.ring(s.x, 0, s.z, 20.2, 22, 6.2, M_.brick, 72, M_.terracottaTop, DOOR0 + .09, DOOR0 - .09 + 6.2832);
-    for (let i = 0; i < 22; i++) { const a = i / 22 * 6.2832 + .14; if (Math.abs(a - DOOR0) < .2) continue;
-      const [ox, , oz] = P(22.02, a, 0); G.box(ox, 3.9, oz, .1, 1.05, 1.05, M_.dark, -a); }
-    for (let i = 0; i < 5; i++) { const [sx2, , sz2] = P(23 + i * .7, DOOR0, 0); G.box(sx2, .1 + i * .12, sz2, .7, .2 + i * .24, 3, M_.brick, -DOOR0); }
-    // nested rings, each with one or two gaps at shifting angles
-    const RINGS = [[16.2, 17, 5.2, [.6, 3.9]], [12.4, 13.1, 4.6, [2.4]], [8.6, 9.3, 4.1, [5.3, .9]]];
-    for (const [r0, r1, h, gaps] of RINGS) {
-      const g = gaps.slice().sort((a, b) => a - b), cut = .22;
-      for (let k = 0; k < g.length; k++) { const a0 = g[k] + cut, a1 = (k + 1 < g.length ? g[k + 1] : g[0] + 6.2832) - cut;
-        G.ring(s.x, 0, s.z, r0, r1, h, M_.brick, 48, M_.terracottaTop, a0, a1); }
-      for (let i = 0; i < 10; i++) { const a = i / 10 * 6.2832 + r0; if (g.some(x => Math.abs(((a - x + 9.42) % 6.2832) - 3.14) < .35)) continue;
-        const [ox, , oz] = P(r1 + .01, a, 0); G.box(ox, h * .55, oz, .08, .75, .75, M_.dark, -a); }
-    }
-    // radial cross walls make the dead ends
-    for (const [a, ra, rb, h] of [[1.2, 13.1, 16.2, 4.9], [4.6, 13.1, 16.2, 4.9], [3.3, 9.3, 12.4, 4.3], [.1, 9.3, 12.4, 4.3], [2.0, 17, 20.2, 5.6], [5.7, 17, 20.2, 5.6]]) {
-      const [mx, , mz] = P((ra + rb) / 2, a, 0); G.box(mx, h / 2, mz, rb - ra, h, .7, M_.brick, -a, M_.terracottaTop); }
-    // two small courts with round metal basins of water
-    for (const [a, r] of [[2.4, 14.7], [5.8, 18.6]]) { const [wx, , wz] = P(r, a, 0);
-      G.cyl(wx, 0, wz, .75, .8, lin('#3A3A38'), 20); WATERS.push({ type: 'disc', x: wx, z: wz, rx: .62, rz: .62, y: .82 }); }
-    // the inner drum around the pine: one door, gravel bed, a ring of curved red benches
-    const DI = 2.5;
-    G.ring(s.x, 0, s.z, 5.2, 5.9, 3.4, M_.brick, 40, M_.terracottaTop, DI + .2, DI - .2 + 6.2832);
-    G.disc(s.x, .14, s.z, 5.2, 5.2, lin('#8E8A84'), 36);
-    G.ring(s.x, 0, s.z, 3.6, 4.6, .45, M_.seat, 36, lin('#B5573C'), DI + .45, DI - .45 + 6.2832);
-    G.disc(s.x, .2, s.z, 2.2, 2.2, lin('#6F6A62'), 24);
-    bigPine(s.x, s.z, .2, 15, 7);
-    // glass 'beads' set along the walls lead the way at night
-    for (let i = 0; i < 18; i++) { const a = i * .9, r = 10 + (i % 3) * 3.6; const [bx, , bz] = P(r, a, 0); G.blob(bx, 1.1, bz, .14, .14, .14, lin('#F3E9C8'), 0, 0); }
-    G.ring(s.x, 0, s.z, 22, 25.5, .12, C.paving, 48);
-  }
 });
 // the ramp that climbs from the labyrinth along the south side of the Überhaus onto its roof deck
 function uberRamp() {
@@ -1134,35 +1093,6 @@ function redPine(x, z, y, h) {
    the entrance and climbs to the Überhaus at the top. */
 Object.assign(M_, { steelCol: lin('#C7CDD1'), steelTop: lin('#E4E8EA'), blackStone: lin('#2E2F31'), blackStone2: lin('#3A3B3E'), mirrorBlack: lin('#1C1F22') });
 Object.assign(BUILD, {
-  // 미로 — six circles of red brick overlapping round a seventh, four ways in, a black pine where they all meet
-  C(s) {
-    const R = 9.2, d = 6.6, WT = .7, H = 5.2, ENT = [0, 1, 3, 4];
-    const ctr = k => [s.x + Math.cos(k * 1.0472 + .3) * d, s.z + Math.sin(k * 1.0472 + .3) * d];
-    G.disc(s.x, .1, s.z, 19.2, 19.2, M_.floorTerracotta, 64);
-    for (let k = 0; k < 6; k++) {
-      const [cx, cz] = ctr(k), out = k * 1.0472 + .3;                       // outward direction of this circle
-      // gaps: an entrance on the outside for four of them, and inner gaps that keep the routes different
-      const gaps = [out + Math.PI + .9 * (k % 2 ? 1 : -1)];
-      if (ENT.includes(k)) gaps.push(out + (k % 2 ? .5 : -.5));
-      if (k === 2 || k === 5) gaps.push(out + Math.PI * .5);
-      gaps.sort((a, b) => a - b);
-      for (let g = 0; g < gaps.length; g++) {
-        const a0 = gaps[g] + .17, a1 = (g + 1 < gaps.length ? gaps[g + 1] : gaps[0] + 6.2832) - .17;
-        G.ring(cx, 0, cz, R - WT, R, H - (k % 3) * .4, M_.brick, 56, M_.terracottaTop, a0, a1);
-      }
-      for (let i = 0; i < 7; i++) { const a = out - 1.2 + i * .4; if (gaps.some(x => Math.abs(((a - x + 9.42) % 6.2832) - 3.14) < .3)) continue;
-        G.box(cx + Math.cos(a) * (R + .01), H * .5, cz + Math.sin(a) * (R + .01), .08, .8, .8, M_.dark, -a); }
-    }
-    // the meeting place: a low drum with one door, curved benches, and the pine
-    const DI = 2.0;
-    G.ring(s.x, 0, s.z, 4.3, 5.0, 3.2, M_.brick, 40, M_.terracottaTop, DI + .25, DI - .25 + 6.2832);
-    G.disc(s.x, .14, s.z, 4.3, 4.3, lin('#8E8A84'), 36);
-    G.ring(s.x, 0, s.z, 2.9, 3.7, .45, M_.seat, 36, lin('#B5573C'), DI + .5, DI - .5 + 6.2832);
-    bigPine(s.x, s.z, .2, 15, 6.5);
-    for (const [a, r] of [[1.1, 12], [4.2, 13.5]]) { const wx = s.x + Math.cos(a) * r, wz = s.z + Math.sin(a) * r;
-      G.cyl(wx, 0, wz, .75, .8, lin('#3A3A38'), 20); WATERS.push({ type: 'disc', x: wx, z: wz, rx: .62, rz: .62, y: .82 }); }
-    G.ring(s.x, 0, s.z, 20.1, 23.4, .12, C.paving, 64);
-  },
   // 자유 — a square of stone panels, each cast with its own texture, and twelve marble figures standing
   //        shoulder to shoulder round it like the dancers at the end of Zorba the Greek
   H(s) {
@@ -1292,19 +1222,6 @@ Object.assign(BUILD, {
 /* ---------------- fifth round: SPACE's own words on 미로, 선비의 갓, 거북선 ----------------
    미로 stands as a simple, self-contained cylinder with four equal doors; inside, the six circles fight it out.
    선비의 갓 covers the sky, wrapping a small hill in deep shade; 거북선 is closed to the world and wide open to the sky. */
-{ const C0 = BUILD.C;
-  BUILD.C = s => {
-    C0(s);
-    const R0 = 19.2, R1 = 20.1, H = 6.0;
-    for (let k = 0; k < 4; k++) { const a0 = k * 1.5708 + .785 + .09, a1 = (k + 1) * 1.5708 + .785 - .09;
-      G.ring(s.x, 0, s.z, R0, R1, H, M_.brick, 30, M_.terracottaTop, a0, a1); }
-    for (let k = 0; k < 4; k++) { const a = k * 1.5708 + .785, [lx, lz] = [Math.cos(a), Math.sin(a)];
-      G.box(s.x + lx * (R1 + .05), H - .5, s.z + lz * (R1 + .05), .1, 1, 2.2, M_.terracottaTop, -a);                   // lintel line
-      for (let j = 0; j < 4; j++) G.box(s.x + lx * (R1 + .7 + j * .6), .1 + j * .1, s.z + lz * (R1 + .7 + j * .6), .6, .2 + j * .2, 2.6, M_.brick, -a); }
-    for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832 + .13; if (Math.abs(((a - .785) % 1.5708 + 1.5708) % 1.5708 - .785) > .6) continue;
-      G.box(s.x + Math.cos(a) * (R1 + .01), 3.6, s.z + Math.sin(a) * (R1 + .01), .08, .9, .9, M_.dark, -a); }
-  };
-}
 Object.assign(BUILD, {
   // 선비의 갓 — a black brim held over a small grassy hill on slender posts, an opening at its crown above a round dark basin
   S1(s) {
