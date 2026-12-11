@@ -112,34 +112,39 @@ const ST = Object.fromEntries(STATIONS.map(s => [s.id, s]));
 // ending on the colonnade pavilion in the framing of its photograph.
 const KEYS = [
   [0.000, [18, 235, 640],  [24, 10, 175]],        // the whole garden under the mountain
-  [0.045, [-40, 105, 470], [-80, 0, 300]],        // descend toward the sculpture garden
-  [0.080, [-124, 30, 348], [-80, 0, 292]],        // H  the diamond of marble sculptures
-  [0.115, [-80, 1.8, 318], [-80, 2.6, 288]],      //    at eye level on the flagstone path
-  [0.145, [-80, 9.5, 294], [-78, 2, 266]],
-  [0.158, [-6, 18, 380],  [50, 3, 352]],
-  [0.172, [50.4, 2.6, 364], [50, 2.2, 336]],      // P  up the sleeper path between the wisteria
-  [0.188, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
-  [0.206, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
-  [0.222, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
-  [0.234, [30, 16, 262],   [20, 2, 240]],
-  [0.245, [10, 8.5, 252],  [10, 0, 226]],         // G  from the rim, down into the amphitheatre
-  [0.272, [-16, 15, 206],  [10, 1, 228]],
-  [0.305, [52, 4.2, 186],  [70, 4.6, 165]],       // K  the concrete cube among its terraces
-  [0.335, [-20, 42, 128],  [-90, 0, 60]],         //    lift away to the west
-  [0.365, [-55, 36, 104],  [-97, 2, 43]],         // F  the Korean garden from above, as in its autumn photograph
-  [0.392, [-130, 13, 74],  [-112, 3, 36]],        //    around its western terraces
-  [0.418, [-132, 5.2, 36], [-112, 2.4, 20]],      //    across the stream pond to the pavilion on posts
-  [0.445, [-90, 30, 8],    [-40, 6, 40]],         //    up over the walls
-  [0.475, [40, 36, 100],   [128, 4, 62]],
-  [0.500, [104, 22, 96],   [128, 3, 62]],         // C  the labyrinth, down into its rings and the pine
-  [0.525, [152, 13, 92],   [128, 5, 60]],
-  [0.575, [150, 18, 140],  [198, 8, 40]],
-  [0.640, [198, 3.4, 92],  [198, 8, 14]],         // B  Überhaus, its long elevation
-  [0.666, [194.4, 11, 40], [196, 9, 14]],         //    up over the parapet
-  [0.696, [186, 8.3, 13.3], [223, 11, 15.5]],     //    on the roof deck among the towers
-  [0.730, [190, 34, 22],   [198, 8, 12]],
-  [0.790, [118, 32, 44],   [40, 8, 0]],           //    along the hillside toward A
-  [0.850, [56, 11, 30],    [18, 5, 4]],
+  [0.040, [-40, 105, 470], [-80, 0, 300]],        // descend toward the sculpture garden
+  [0.070, [-124, 30, 348], [-80, 0, 292]],        // H  the diamond of marble sculptures
+  [0.095, [-80, 1.8, 318], [-80, 2.6, 288]],      //    at eye level on the flagstone path
+  [0.118, [-80, 9.5, 294], [-78, 2, 266]],
+  [0.135, [-6, 18, 380],   [50, 3, 352]],
+  [0.150, [50.4, 2.6, 364], [50, 2.2, 336]],      // P  up the sleeper path between the wisteria
+  [0.165, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
+  [0.180, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
+  [0.195, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
+  [0.212, [30, 16, 262],   [20, 2, 240]],
+  [0.228, [10, 8.5, 252],  [10, 0, 226]],         // G  the Little Prince: down the eight red steps
+  [0.245, [38, 13, 248],   [10, 1, 226]],
+  [0.265, [124, 11, 298],  [100, 2, 272]],        // S2 the turtle ship in its reeds
+  [0.285, [152, 9, 344],   [132, 3, 318]],        // S1 the scholar's hat
+  [0.300, [132, 1.8, 337], [132, 2.2, 320]],      //    at its narrow door
+  [0.318, [192, 8, 304],   [168, 1, 280]],        // S3 the stone terraces of the morning calm
+  [0.338, [202, 10, 254],  [182, 1, 236]],        // S4 the red stones of the war
+  [0.358, [190, 2.2, 202], [168, 2.6, 184]],      // S5 among the poles of the refugees' road
+  [0.378, [182, 9, 162],   [160, 1, 140]],        // S7 the Han river cascade
+  [0.405, [152, 24, 110],  [128, 3, 62]],         // C  the labyrinth, down into its rings and the pine
+  [0.430, [104, 22, 96],   [128, 3, 62]],
+  [0.455, [112, 1.9, 32.4], [150, 4, 35]],         //    up the ramp along the Überhaus
+  [0.480, [168, 6.4, 35.8], [205, 8, 33]],
+  [0.505, [186, 8.3, 13.3], [223, 11, 15.5]],     // B  on the roof deck among the towers
+  [0.530, [190, 34, 22],   [198, 8, 12]],
+  [0.560, [206, 40, 40],   [100, 0, 230]],        //    the whole garden from the roof, as the guide named it
+  [0.600, [-20, 42, 128],  [-90, 0, 60]],         //    out and over to the Korean garden
+  [0.630, [-55, 36, 104],  [-97, 2, 43]],         // F  the Korean garden from above, as in its autumn photograph
+  [0.660, [-130, 13, 74],  [-112, 3, 36]],        //    around its western terraces
+  [0.690, [-132, 5.2, 36], [-112, 2.4, 20]],      //    across the stream pond to the pavilion on posts
+  [0.720, [-90, 30, 8],    [-40, 6, 40]],         //    up over the walls
+  [0.780, [-40, 16, 46],   [0, 4, 0]],            //    toward the academy
+  [0.835, [44, 12, 38],    [12, 5, 4]],
   [0.885, [30, 6.5, 12],   [4.5, 9, 3]],          // A  the colonnade pavilion
   [0.915, [13, 2.3, 11.8], [-6, 6, 4]],
   [0.945, [-8, 2.6, 11.5], [-0.5, 7, 3]],
@@ -926,13 +931,21 @@ Object.assign(BUILD, {
 // the ramp that climbs from the labyrinth along the south side of the Überhaus onto its roof deck
 function uberRamp() {
   const b = ST.B, rot = -.06, at = frame2(b, rot), YT = 6.6, z = 23.5, xa = -88, xb = -6, W = 3.2;
-  const n = 30;
+  const P = (lx, lz, y) => { const [x, zz] = at(lx, lz); return [x, y, zz]; };
+  const yAt = lx => YT * clamp((lx - xa) / (xb - xa));
+  // one continuous sloped slab with a solid parapet on each side, stepping only where the posts stand
+  const n = 24;
   for (let i = 0; i < n; i++) {
-    const t0 = i / n, t1 = (i + 1) / n, x0 = xa + (xb - xa) * t0, x1 = xa + (xb - xa) * t1, y = YT * (t0 + t1) / 2;
-    const [cx, cz] = at((x0 + x1) / 2, z);
-    G.box(cx, y - .2, cz, x1 - x0 + .05, .4, W, M_.uSlab, rot, M_.uDeck);
-    for (const e of [-1, 1]) { const [px, pz] = at((x0 + x1) / 2, z + e * (W / 2 - .12)); G.box(px, y + .55, pz, x1 - x0 + .05, 1.1, .24, M_.uSlab, rot); }
-    if (i % 4 === 2 && y > 1.2) G.box(cx, (y - .4) / 2, cz, .7, y - .4, 1.4, M_.uSlab, rot);
+    const x0 = xa + (xb - xa) * i / n, x1 = xa + (xb - xa) * (i + 1) / n, y0 = yAt(x0), y1 = yAt(x1);
+    G.quad(P(x0, z + W / 2, y0), P(x1, z + W / 2, y1), P(x1, z - W / 2, y1), P(x0, z - W / 2, y0), M_.uDeck);
+    for (const e of [-1, 1]) {
+      const zi = z + e * (W / 2 - .24), zo = z + e * W / 2, top = 1.1, bot = -.45;
+      G.quad(P(x0, zo, y0 + bot), P(x1, zo, y1 + bot), P(x1, zo, y1 + top), P(x0, zo, y0 + top), M_.uSlab);        // outer face
+      G.quad(P(x0, zi, y0 + top), P(x1, zi, y1 + top), P(x1, zi, y1), P(x0, zi, y0), M_.uSlab);                    // inner face
+      G.quad(P(x0, zo, y0 + top), P(x1, zo, y1 + top), P(x1, zi, y1 + top), P(x0, zi, y0 + top), M_.uDeck);        // cap
+    }
+    G.quad(P(x0, z - W / 2, y0 - .45), P(x1, z - W / 2, y1 - .45), P(x1, z + W / 2, y1 - .45), P(x0, z + W / 2, y0 - .45), M_.uSlab);  // soffit
+    if (i % 3 === 1 && y0 > 1.2) { const [cx, cz] = at((x0 + x1) / 2, z); G.box(cx, (y0 - .45) / 2, cz, .7, y0 - .45, 1.4, M_.uSlab, rot); }
   }
   const [lx, lz] = at(xb + 2, z - 2.5); G.box(lx, YT - .2, lz, 4.5, .4, 6.5, M_.uSlab, rot, M_.uDeck);       // landing onto the deck
   return [...at(xa - 4, z), ...at(xb, z)];
@@ -963,6 +976,91 @@ function uberRamp() {
       for (const dz of [-.7, .5]) G.blob(x - e * (.4 + rnd() * .8), 2.75, z + dz, .16, .42, .16, jitter(lin('#9A88D6'), .15), .2, 0); G.kind = K.STATIC; }
   };
 }
+
+/* ---------------- 대한민국 이야기: the story of Korea in eight rooms, along the garden's east side ----------------
+   From the sign at the start of the sequence: 1 선비의 나라, 2 불굴의 정신, 3 고요한 아침의 나라, 4 고난의 시대,
+   5 피난길, 6 극복의 시대, 7 한강의 기적, 8 번영의 시대 (ending by FATI / the Überhaus). Positions are estimated:
+   the order and the materials come from the walk-through videos, the exact plan does not. */
+Object.assign(M_, { shingle: lin('#6F7275'), shingle2: lin('#85888A'), redStone: lin('#B8332A'), redStone2: lin('#D0463A'),
+  hull: lin('#5C5852'), hull2: lin('#6E6960'), reed: lin('#C9B27A'), reed2: lin('#B49A62'), pole: lin('#3A3633'), mosaic: lin('#9C8A70') });
+Object.assign(BUILD, {
+  // 1 선비의 나라 — a drum clad in grey diagonal shingles under a broad brim, shaped like a scholar's 갓 hat, with a
+  //   narrow door and a stair down inside; beside it a ring roof open to the sky over a round dark basin
+  S1(s) {
+    G.disc(s.x, .1, s.z, 15, 15, C.paving, 40);
+    const R = 6.5, H = 4.2;
+    for (let k = 0; k < 10; k++) G.ring(s.x, k * H / 10, s.z, R - .05, R, H / 10, k % 2 ? M_.shingle : M_.shingle2, 40);
+    G.ring(s.x, H, s.z, 0, 10.5, .25, M_.shingle2, 48, lin('#55585B'));                       // the brim
+    G.cyl(s.x, H + .25, s.z, 3.6, 3.0, M_.shingle, 32, lin('#5C5F62'));                          // the crown
+    G.box(s.x, 1.3, s.z + R, 1.0, 2.6, .2, M_.dark);                                             // the narrow door
+    const px = s.x - 11, pz = s.z - 3;
+    for (let i = 0; i < 10; i++) { const a = i / 10 * 6.2832; G.box(px + Math.cos(a) * 4.6, 1.6, pz + Math.sin(a) * 4.6, .25, 3.2, .25, M_.white); }
+    G.ring(px, 3.2, pz, 2.2, 5.2, .35, M_.white, 40, M_.canopyTop);
+    G.cyl(px, 0, pz, 2.4, .6, M_.dark, 32); WATERS.push({ type: 'disc', x: px, z: pz, rx: 2.1, rz: 2.1, y: .62 });
+  },
+  // 2 불굴의 정신 — 거북선, the turtle ship of the Imjin war: a massive dark stone hull with a dragon's head,
+  //   ploughing through rings of rock 'waves' and reeds inside curving dry-stone walls
+  S2(s) {
+    const rot = -.5, at = frame2(s, rot);
+    for (let k = 0; k < 3; k++) { const r0 = 10 + k * 3.4; G.ring(s.x, 0, s.z, r0, r0 + .7, .9 - k * .15, M_.wallStone, 56, M_.slateTop, .3 + k * .6, 5.6 + k * .3); }
+    G.kind = K.LEAF; for (let i = 0; i < 160; i++) { const a = rnd() * 6.283, r = 6 + rnd() * 15; G.v = rnd();
+      for (let j = 0; j < 3; j++) G.blob(s.x + Math.cos(a) * r + (rnd() - .5) * .8, .7, s.z + Math.sin(a) * r + (rnd() - .5) * .8, .14, 1.1 + rnd() * .5, .14, jitter(i % 2 ? M_.reed : M_.reed2, .1), .2, 0); }
+    G.kind = K.ROCK; for (let i = 0; i < 40; i++) { const a = rnd() * 6.283, r = 7 + rnd() * 3;
+      G.blob(s.x + Math.cos(a) * r, .3, s.z + Math.sin(a) * r, .9 + rnd() * .6, .5, .7, jitter(C.rock, .3), .25, 0); }
+    G.kind = K.STATIC;
+    const L = 13, W = 6.2;
+    for (let k = 0; k < 6; k++) { const t = k / 6, l = L * (1 - t * t * .55), w = W * (1 - t * .55), [x, z] = at(-.8 * t, 0);
+      G.box(x, .6 + k * .55, z, l, .6, w, k % 2 ? M_.hull : M_.hull2, rot, k === 5 ? M_.hull2 : null); }
+    for (let i = 0; i < 18; i++) { const lx = -4.5 + (i % 6) * 1.8, lz = (Math.floor(i / 6) - 1) * 1.4, [x, z] = at(lx, lz);
+      G.cone(x, 3.6 - Math.abs(lz) * .35, z, .22, .7, lin('#8A8478'), 5); }                       // the iron spikes on its back
+    { const [x, z] = at(L / 2 + 1.2, 0); G.box(x, 2.6, z, 2.4, 1.5, 1.6, M_.hull2, rot); const [hx, hz] = at(L / 2 + 2.3, 0); G.box(hx, 3.3, hz, 1.2, 1.3, 1.1, M_.hull, rot + .2); }
+  },
+  // 3 고요한 아침의 나라 — a stone-built stair of terraces falling like a dry waterfall
+  S3(s) {
+    const rot = .9, at = frame2(s, rot);
+    for (let k = 0; k < 6; k++) { const [x, z] = at(0, -7 + k * 2.6), h = 3.2 - k * .55;
+      G.box(x, h / 2, z, 16 - k * .8, h, 2.8, M_.rough[k % 4], rot, lin('#C9C2B2'));
+      G.kind = K.ROCK; for (let i = 0; i < 7; i++) { const [rx, rz] = at(-7 + i * 2.3 + rnd(), -7 + k * 2.6 + 1.3);
+        G.blob(rx, h + .1, rz, .6 + rnd() * .4, .35, .5, jitter(lin('#A8A294'), .2), .25, 0); } G.kind = K.STATIC; }
+    { const [x, z] = at(0, -1); G.box(x, 1.7, z, 1.4, .02, 15, lin('#E5E1D6'), rot + 1.5708); }
+  },
+  // 4 고난의 시대 — the war: a bed of crushed red stone under black rocks and an old dead stump, pines in the cracks
+  S4(s) {
+    G.kind = K.STATIC;
+    for (let i = 0; i < 260; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 10;
+      G.box(s.x + Math.cos(a) * r, .12, s.z + Math.sin(a) * r, .5 + rnd() * .5, .22, .4 + rnd() * .5, i % 2 ? M_.redStone : M_.redStone2, rnd() * 3); }
+    G.kind = K.ROCK; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283 + rnd(), r = 3 + rnd() * 6;
+      G.blob(s.x + Math.cos(a) * r, .8, s.z + Math.sin(a) * r, 1.4 + rnd(), 1 + rnd() * .8, 1.2 + rnd(), jitter(lin('#3B3936'), .25), .3, 1); }
+    G.kind = K.TRUNK; G.box(s.x, 1.1, s.z, 1.3, 2.2, 1.1, lin('#5A4A3C'), .4); G.box(s.x + .7, 2.4, s.z, .4, 1.4, .35, lin('#5A4A3C'), .9);
+    G.kind = K.STATIC; littleTree(s.x + 5, s.z - 4, .6, C.pine); littleTree(s.x - 6, s.z + 3, .6, C.pine2);
+  },
+  // 5 피난길 — the road of refugees: a long paved field of tall thin dark poles, medallion mosaics set in the paving
+  S5(s) {
+    const rot = .25, at = frame2(s, rot);
+    let [x, z] = at(0, 0); G.box(x, .06, z, 34, .12, 20, lin('#C9C3B4'), rot);
+    for (const [lx, lz] of [[-12, -5], [-3, 5], [8, -3], [13, 6]]) { const [mx, mz] = at(lx, lz);
+      G.disc(mx, .13, mz, 1.8, 1.8, M_.mosaic, 24); G.disc(mx, .14, mz, 1.1, 1.1, lin('#C6B79B'), 20); G.disc(mx, .15, mz, .45, .45, M_.mosaic, 12); }
+    for (let i = 0; i < 90; i++) { const lx = -16 + rnd() * 32, lz = -9 + rnd() * 18, [px, pz] = at(lx, lz), h = 3.5 + rnd() * 2.5;
+      G.box(px, h / 2, pz, .16, h, .16, M_.pole, rnd()); }
+  },
+  // 7 한강의 기적 — the miracle on the Han: a cascade of stepped concrete basins, water falling from one to the next
+  S7(s) {
+    const rot = -.35, at = frame2(s, rot);
+    for (let k = 0; k < 6; k++) {
+      const h = 2.6 - k * .42, lz = -7.5 + k * 3, w = 7 - k * .3;
+      const [x, z] = at(0, lz); G.box(x, h / 2, z, w + 1.2, h, 3.2, M_.concrete, rot, M_.concreteTop);
+      WATERS.push({ type: 'poly', y: h + .03, pts: [[-w / 2, lz - 1.3], [w / 2, lz - 1.3], [w / 2, lz + 1.3], [-w / 2, lz + 1.3]].map(([a, b]) => at(a, b)) });
+      if (k < 5) { const [fx, fz] = at(0, lz + 1.55); G.box(fx, h - .2, fz, w * .8, .42, .08, lin('#DDE7EA'), rot); }
+    }
+  }
+});
+STATIONS.push(
+  { id: 'S1', name: '선비의 나라',        x: 132, z: 318, r: 16 },
+  { id: 'S2', name: '불굴의 정신 (거북선)', x: 100, z: 272, r: 18 },
+  { id: 'S3', name: '고요한 아침의 나라',  x: 168, z: 280, r: 13 },
+  { id: 'S4', name: '고난의 시대',         x: 182, z: 236, r: 12 },
+  { id: 'S5', name: '피난길',              x: 176, z: 190, r: 17 },
+  { id: 'S7', name: '한강의 기적',         x: 160, z: 140, r: 12 });
 
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
