@@ -165,3 +165,9 @@ KEY FACT (narrator 14:32): Korean garden and modern garden are NOT connected —
 - 9:39–10:15 sloped path, dry-stone wall; 10:17 stone-base + painted timber post structure, top-heavy stone lantern
 - 11:20 '고요한 아침의 나라' (Morning Calm) = stone-built terraced space like a dry waterfall
 - 11:50–14:03 '거북선' (turtle ship, Imjin war): massive circular stone form, rocks below like sea waves, reeds; spiral/round enclosure with the bow pushing forward; low dry-stone walls with blue-slate coping curving around reed beds
+
+## 웹 자료 (R6에서 추가)
+- 한국경제 2026.05.14 https://www.hankyung.com/article/2026051471341 — 생각의 섬 순서(이데아 → 여정 → 깨달음/자유/미로), 대한민국 이야기 각 구간 설명
+- SPACE 2026.07 https://vmspace.com/project/project_view.html?base_seq=MzkxMA== — 이데아: 40m 정방형 검은 석재 기단, 원형 연못, 0.4–4m 스테인리스 기둥 격자, 미스트
+- SPACE 에디토리얼 https://vmspace.com/report/report_view.html?base_seq=MzkwNQ== — 마스터플랜 기욤 고스 드 고르, 파빌리온 목록(자드, 영원, 이데아, 배스, 페어, 위버하우스, 미로, 대웅전, 여정, 자유, 거북선, 선비의 갓), 미로 = 여섯 개 원
+- 중앙일보 https://www.koreadaily.com/article/20260602130037106 — 이데아 100개 원기둥, 여정 지름 35m, 위버하우스 가장 높은 곳

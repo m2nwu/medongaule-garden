@@ -372,12 +372,13 @@ const loopDist = (x, z) => { const a = Math.atan2((z - LOOP.cz) / LOOP.rz, (x - 
 const POND = { x: -196, z: 452, rx: 46, rz: 26 };   // the reservoir at the valley mouth
 // --- stations: position (m), clearing radius (m), placeholder builder, camera beat ---
 const STATIONS = [
-  { id: 'H', name: '마름모 정원',      x: -80, z: 292, r: 46 },
+  { id: 'H', name: '자유',            x: 52,  z: 104, r: 30 },
+  { id: 'ID', name: '이데아',          x: -70, z: 300, r: 30 },
   { id: 'P', name: '대웅전 (깨달음)',  x: 50,  z: 322, r: 30 },
-  { id: 'G', name: '어린왕자 정원',    x: 10,  z: 226, r: 32 },
+  { id: 'G', name: '여정 (어린왕자)',  x: 10,  z: 226, r: 32 },
   { id: 'K', name: '콘크리트 큐브',    x: 70,  z: 165, r: 24 },
   { id: 'F', name: '한국정원',         x: -92, z: 48,  r: 48 },
-  { id: 'C', name: '미로',            x: 128, z: 62,  r: 25 },
+  { id: 'C', name: '미로',            x: 124, z: 62,  r: 21 },
   { id: 'D', name: '깨달음 열주',      x: 50,  z: 279, r: 19 },
   { id: 'B', name: '위버하우스',       x: 198, z: 14,  r: 44 },
   { id: 'A', name: '열주 회랑',        x: 8,   z: -4,  r: 0 }
@@ -387,30 +388,33 @@ const ST = Object.fromEntries(STATIONS.map(s => [s.id, s]));
 // ending on the colonnade pavilion in the framing of its photograph.
 const KEYS = [
   [0.000, [18, 235, 640],  [24, 10, 175]],        // the whole garden under the mountain
-  [0.040, [-40, 105, 470], [-80, 0, 300]],        // descend toward the sculpture garden
-  [0.070, [-124, 30, 348], [-80, 0, 292]],        // H  the diamond of marble sculptures
-  [0.095, [-80, 1.8, 318], [-80, 2.6, 288]],      //    at eye level on the flagstone path
-  [0.118, [-74, 22, 304],  [-60, 2, 270]],
-  [0.135, [-6, 28, 386],   [50, 3, 352]],
-  [0.150, [50.4, 2.6, 360], [50, 2.2, 334]],      // P  up the sleeper path between the wisteria
-  [0.165, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
-  [0.180, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
-  [0.195, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
-  [0.212, [30, 16, 262],   [20, 2, 240]],
-  [0.228, [10, 8.5, 252],  [10, 0, 226]],         // G  the Little Prince: down the eight red steps
-  [0.245, [38, 13, 248],   [10, 1, 226]],
-  [0.265, [124, 11, 298],  [100, 2, 272]],        // S2 the turtle ship in its reeds
-  [0.285, [152, 9, 344],   [132, 3, 318]],        // S1 the scholar's hat
-  [0.300, [132, 1.8, 337], [132, 2.2, 320]],      //    at its narrow door
-  [0.318, [192, 8, 304],   [168, 1, 280]],        // S3 the stone terraces of the morning calm
-  [0.338, [202, 10, 254],  [182, 1, 236]],        // S4 the red stones of the war
-  [0.358, [190, 2.2, 202], [168, 2.6, 184]],      // S5 among the poles of the refugees' road
-  [0.378, [182, 9, 162],   [160, 1, 140]],        // S7 the Han river cascade
-  [0.405, [152, 24, 110],  [128, 3, 62]],         // C  the labyrinth, down into its rings and the pine
-  [0.430, [104, 22, 96],   [128, 3, 62]],
+  [0.035, [-30, 110, 470], [-70, 0, 300]],        // descend toward the entrance of the island of thought
+  [0.060, [-104, 24, 354], [-70, 1, 300]],        // ID 이데아: the round pool in its field of steel columns
+  [0.080, [-66, 3.2, 327], [-70, 3, 300]],        //    up the wet black stair, the columns rising ahead
+  [0.100, [-40, 22, 288],  [0, 2, 240]],
+  [0.118, [10, 8.5, 252],  [10, 0, 226]],         // G  여정, the Little Prince: down the eight red steps
+  [0.134, [38, 13, 248],   [10, 1, 226]],
+  [0.152, [62, 18, 376],   [50, 3, 350]],
+  [0.166, [50.4, 2.6, 360], [50, 2.2, 334]],      // P  깨달음: up the sleeper path between the wisteria
+  [0.180, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
+  [0.194, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
+  [0.208, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
+  [0.226, [124, 11, 298],  [100, 2, 272]],        // S2 대한민국 이야기 — the turtle ship in its grasses
+  [0.244, [152, 9, 344],   [132, 3, 318]],        // S1 the scholar's black hat behind its two pines
+  [0.258, [132, 1.8, 335], [132, 2.2, 320]],      //    at its narrow door
+  [0.274, [192, 8, 304],   [168, 1, 280]],        // S3 the stone terraces of the morning calm
+  [0.292, [202, 10, 254],  [182, 1, 236]],        // S4 the war: red stone, broken pines
+  [0.310, [190, 2.2, 202], [168, 2.6, 184]],      // S5 among the poles of the refugees' road
+  [0.330, [176, 10, 168],  [150, 1, 136]],        // S7 the Han river channel and its black towers
+  [0.350, [198, 14, 112],  [176, 1, 92]],         // S8 the hill of the four trigrams
+  [0.372, [80, 22, 138],   [52, 1, 104]],         // H  자유: twelve marble dancers round their square
+  [0.392, [44, 2, 113],    [58, 3, 98]],          //    standing among them
+  [0.414, [96, 26, 96],    [124, 1, 62]],         // C  미로: six brick circles and the one pine
+  [0.434, [104, 14, 84],   [124, 3, 60]],
   [0.455, [112, 1.9, 32.4], [150, 4, 35]],         //    up the ramp along the Überhaus
-  [0.480, [168, 6.4, 35.8], [205, 8, 33]],
-  [0.505, [186, 8.3, 13.3], [223, 11, 15.5]],     // B  on the roof deck among the towers
+  [0.476, [168, 6.4, 35.8], [205, 8, 33]],
+  [0.492, [193, 8.6, 36.5], [196, 9, 12]],        //    over the landing onto the deck
+  [0.508, [186, 8.6, 13.3], [223, 11, 15.5]],     // B  on the roof deck among the towers
   [0.530, [190, 34, 22],   [198, 8, 12]],
   [0.560, [206, 40, 40],   [100, 0, 230]],        //    the whole garden from the roof, as the guide named it
   [0.600, [-20, 42, 128],  [-90, 0, 60]],         //    out and over to the Korean garden
@@ -1337,7 +1341,8 @@ STATIONS.push(
   { id: 'S3', name: '고요한 아침의 나라',  x: 168, z: 280, r: 13 },
   { id: 'S4', name: '고난의 시대',         x: 182, z: 236, r: 12 },
   { id: 'S5', name: '피난길',              x: 176, z: 190, r: 17 },
-  { id: 'S7', name: '한강의 기적',         x: 160, z: 140, r: 12 });
+  { id: 'S7', name: '한강의 기적',         x: 150, z: 136, r: 24 },
+  { id: 'S8', name: '번영의 시대',         x: 176, z: 92,  r: 16 });
 
 /* ---------------- the Korean garden, filled in from the walks (선비들의 풍류 / 한국인의 정신 / 민초들의 삶) ---------------- */
 // stations on the hillside clear the trees but leave the ground as it lies
@@ -1396,6 +1401,132 @@ function redPine(x, z, y, h) {
       G.kind = K.STATIC; for (let k = 0; k < 9; k++) G.blob(x + (rnd() - .5) * 2.2, 3.3 + rnd() * 1.4, z + (rnd() - .5) * 2.2, .16, .16, .16, lin('#E2701E'), .1, 0); }
   };
 }
+
+/* ---------------- fourth round: from the press (SPACE 2026.07, 한국경제, 중앙일보, 문화일보) ----------------
+   생각의 섬 opens with 이데아 (a 10 × 10 field of stainless columns around a round pool on a 40 m black stone plinth),
+   then 여정 (the Little Prince, 35 m across). 자유 is a square ringed by twelve marble dancers (Zorba's dance) and sits
+   beside 미로, six overlapping brick circles with four entrances and one pine. 대한민국 이야기 starts to the right of
+   the entrance and climbs to the Überhaus at the top. */
+Object.assign(M_, { steelCol: lin('#C7CDD1'), steelTop: lin('#E4E8EA'), blackStone: lin('#2E2F31'), blackStone2: lin('#3A3B3E'), mirrorBlack: lin('#1C1F22') });
+Object.assign(BUILD, {
+  // 미로 — six circles of red brick overlapping round a seventh, four ways in, a black pine where they all meet
+  C(s) {
+    const R = 10.5, d = 7.2, WT = .7, H = 5.2, ENT = [0, 1, 3, 4];
+    const ctr = k => [s.x + Math.cos(k * 1.0472 + .3) * d, s.z + Math.sin(k * 1.0472 + .3) * d];
+    G.disc(s.x, .1, s.z, d + R, d + R, M_.floorTerracotta, 64);
+    for (let k = 0; k < 6; k++) {
+      const [cx, cz] = ctr(k), out = k * 1.0472 + .3;                       // outward direction of this circle
+      // gaps: an entrance on the outside for four of them, and inner gaps that keep the routes different
+      const gaps = [out + Math.PI + .9 * (k % 2 ? 1 : -1)];
+      if (ENT.includes(k)) gaps.push(out + (k % 2 ? .5 : -.5));
+      if (k === 2 || k === 5) gaps.push(out + Math.PI * .5);
+      gaps.sort((a, b) => a - b);
+      for (let g = 0; g < gaps.length; g++) {
+        const a0 = gaps[g] + .17, a1 = (g + 1 < gaps.length ? gaps[g + 1] : gaps[0] + 6.2832) - .17;
+        G.ring(cx, 0, cz, R - WT, R, H - (k % 3) * .4, M_.brick, 56, M_.terracottaTop, a0, a1);
+      }
+      for (let i = 0; i < 7; i++) { const a = out - 1.2 + i * .4; if (gaps.some(x => Math.abs(((a - x + 9.42) % 6.2832) - 3.14) < .3)) continue;
+        G.box(cx + Math.cos(a) * (R + .01), H * .5, cz + Math.sin(a) * (R + .01), .08, .8, .8, M_.dark, -a); }
+      if (ENT.includes(k)) { const ea = out + (k % 2 ? .5 : -.5);
+        for (let j = 0; j < 4; j++) G.box(cx + Math.cos(ea) * (R + .8 + j * .6), .1 + j * .12, cz + Math.sin(ea) * (R + .8 + j * .6), .6, .2 + j * .24, 2.6, M_.brick, -ea); }
+    }
+    // the meeting place: a low drum with one door, curved benches, and the pine
+    const DI = 2.0;
+    G.ring(s.x, 0, s.z, 4.3, 5.0, 3.2, M_.brick, 40, M_.terracottaTop, DI + .25, DI - .25 + 6.2832);
+    G.disc(s.x, .14, s.z, 4.3, 4.3, lin('#8E8A84'), 36);
+    G.ring(s.x, 0, s.z, 2.9, 3.7, .45, M_.seat, 36, lin('#B5573C'), DI + .5, DI - .5 + 6.2832);
+    bigPine(s.x, s.z, .2, 15, 6.5);
+    for (const [a, r] of [[1.1, 12], [4.2, 13.5]]) { const wx = s.x + Math.cos(a) * r, wz = s.z + Math.sin(a) * r;
+      G.cyl(wx, 0, wz, .75, .8, lin('#3A3A38'), 20); WATERS.push({ type: 'disc', x: wx, z: wz, rx: .62, rz: .62, y: .82 }); }
+    G.ring(s.x, 0, s.z, d + R + .2, d + R + 3.4, .12, C.paving, 64);
+  },
+  // 자유 — a square of stone panels, each cast with its own texture, and twelve marble figures standing
+  //        shoulder to shoulder round it like the dancers at the end of Zorba the Greek
+  H(s) {
+    const A = 21;
+    for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+      const x = s.x - A + (i + .5) * (2 * A / 7), z = s.z - A + (j + .5) * (2 * A / 7), k = Math.floor(hash(i * 3.1, j * 1.7) * 4);
+      G.box(x, .08, z, 2 * A / 7 - .12, .16, 2 * A / 7 - .12, [M_.flag, lin('#C9C3B4'), lin('#B4AE9F'), lin('#D2CCBE')][k]);
+      if (k === 1) for (let q = 0; q < 6; q++) G.disc(x + (hash(q, i) - .5) * 3.5, .17, z + (hash(q, j) - .5) * 3.5, .25, .25, lin('#8F897C'), 8);
+      if (k === 2) for (let q = 0; q < 5; q++) G.box(x, .17, z - 2 + q, 4.6, .015, .12, lin('#8F897C'));
+    }
+    const RR = 10.9;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.2832; sculpture(s.x + Math.cos(a) * RR, s.z + Math.sin(a) * RR, a + Math.PI / 2, 1); }
+    G.kind = K.LAWN; G.band(s.x, s.z, A + 4, A + 4, 7, 0, .1, C.lawn, 64); G.kind = K.STATIC;
+  },
+  // 이데아 — Plato's ideas: a round pool on a tilted square plinth of black stone, 40 m a side, inside a regular
+  //          field of a hundred polished steel columns whose heights climb from 0.4 m to 4 m, mist at their tops
+  ID(s) {
+    const A = 20, rot = .1, at = frame2(s, rot), Y = 1.2;
+    const P = (lx, lz, y = Y) => { const [x, z] = at(lx, lz); return [x, y, z]; };
+    G.quad(P(-A, -A), P(A, -A), P(A, A), P(-A, A), M_.blackStone);                        // the plinth's top
+    for (const [ax, az, bx, bz] of [[-A, -A, A, -A], [A, -A, A, A], [A, A, -A, A], [-A, A, -A, -A]])
+      G.quad(P(ax, az, 0), P(bx, bz, 0), P(bx, bz, Y), P(ax, az, Y), M_.blackStone2);
+    // arriving from the south you climb a wide stair, water sliding down its treads under your feet
+    for (let k = 0; k < 5; k++) { const [x, z] = at(0, A + .35 + k * .7), h = Y - (k + 1) * Y / 6;
+      G.box(x, h / 2, z, 2 * A, h, .7, M_.blackStone2, rot, lin('#4A4D52'));
+      WATERS.push({ type: 'poly', y: h + .02, pts: [[-A + 1, A + .05 + k * .7], [A - 1, A + .05 + k * .7], [A - 1, A + .6 + k * .7], [-A + 1, A + .6 + k * .7]].map(([u, v]) => at(u, v)) }); }
+    // the round pool, its rim flush with the stone so the water seems to have no edge
+    const [px, pz] = at(0, -2);
+    G.disc(px, Y + .005, pz, 12.6, 12.6, M_.blackStone2, 56);
+    WATERS.push({ type: 'disc', x: px, z: pz, rx: 12.2, rz: 12.2, y: Y + .03 });
+    // the steel field: 10 × 10, heights rising across the square from 0.4 m to 4 m, skipping the pool
+    for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) {
+      const lx = -A + 2 + i * 4, lz = -A + 2 + j * 4, [cx, cz] = at(lx, lz);
+      if (Math.hypot(lx, lz + 2) < 12.6) continue;
+      const h = .4 + 3.6 * ((i + (9 - j)) / 18);
+      G.cyl(cx, Y, cz, .32, h, M_.steelCol, 14, M_.steelTop);
+    }
+  },
+  // 번영의 시대 — at the top of the story, a rounded hill whose grass and flowers draw the four trigrams of the flag
+  S8(s) {
+    G.kind = K.LAWN;
+    for (let i = 0; i < 48; i++) { const a0 = i / 48 * 6.2832, a1 = (i + 1) / 48 * 6.2832;
+      for (const [r0, r1, h0, h1] of [[0, 6, 2.6, 2.3], [6, 11, 2.3, 1.2], [11, 15, 1.2, 0]])
+        G.quad([s.x + Math.cos(a0) * r0, h0, s.z + Math.sin(a0) * r0], [s.x + Math.cos(a1) * r0, h0, s.z + Math.sin(a1) * r0],
+               [s.x + Math.cos(a1) * r1, h1, s.z + Math.sin(a1) * r1], [s.x + Math.cos(a0) * r1, h1, s.z + Math.sin(a0) * r1], C.lawn); }
+    G.kind = K.STATIC;
+    // 건곤감리: three bars each, broken or whole, in dark flowers on the four diagonals
+    const TRI = [[1, 1, 1], [0, 0, 0], [0, 1, 0], [1, 0, 1]];
+    TRI.forEach((bars, q) => { const a = q * 1.5708 + .785;
+      bars.forEach((whole, b) => { const r = 6.5 + b * 1.4, y = 2.3 - (r - 6) / 5 * 1.1 + .12;
+        const segs = whole ? [[-1.6, 1.6]] : [[-1.6, -.3], [.3, 1.6]];
+        for (const [u0, u1] of segs) { const cx = s.x + Math.cos(a) * r - Math.sin(a) * (u0 + u1) / 2, cz = s.z + Math.sin(a) * r + Math.cos(a) * (u0 + u1) / 2;
+          G.box(cx, y, cz, u1 - u0, .2, .7, lin('#2A2A34'), -a + 1.5708); } }); });
+    G.disc(s.x, 2.68, s.z, 2.2, 2.2, lin('#C8283C'), 32); G.disc(s.x, 2.69, s.z, 1.1, 1.1, lin('#24408E'), 24);
+  }
+});
+// 선비의 나라: the hat is a black disc, and two round 반송 pines stand at the head of its path
+{ const S10 = BUILD.S1;
+  BUILD.S1 = s => {
+    const sh = [M_.shingle, M_.shingle2]; M_.shingle = lin('#2E3033'); M_.shingle2 = lin('#3B3D40');
+    S10(s); [M_.shingle, M_.shingle2] = sh;
+    for (const e of [-1, 1]) { const x = s.x + e * 5.6, z = s.z + 13;
+      G.kind = K.TRUNK; for (let k = 0; k < 5; k++) { const a = k * 1.256; G.box(x + Math.cos(a) * .5, 1.0, z + Math.sin(a) * .5, .25, 2.0, .25, lin('#7A4A30'), a); }
+      G.kind = K.PINE; G.blob(x, 3.0, z, 2.8, 1.5, 2.8, jitter(C.pine2, .1), .15, 1); G.blob(x, 3.9, z, 2.0, 1.0, 2.0, jitter(C.pine, .1), .15, 1); G.kind = K.STATIC; }
+  };
+}
+// 고난의 시대: a dense stand of Korean pines with broken and dead trunks left standing
+{ const S40 = BUILD.S4;
+  BUILD.S4 = s => {
+    S40(s);
+    for (let i = 0; i < 14; i++) { const a = i / 14 * 6.2832 + rnd() * .3, r = 10.5 + rnd() * 3, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r;
+      if (i % 4 === 0) { G.kind = K.TRUNK; const h = 3 + rnd() * 3; G.box(x, h / 2, z, .45, h, .45, lin('#6E6259'), rnd()); G.box(x + .5, h - .4, z, 1.4, .2, .2, lin('#6E6259'), rnd() * 3); G.kind = K.STATIC; }
+      else redPine(x, z, 0, 7 + rnd() * 3); }
+  };
+}
+// 한강의 기적: a 45 m channel stepping down the slope, black mirror towers standing for the city along it
+BUILD.S7 = s => {
+  const rot = 1.5708, at = frame2(s, rot), N = 9, L = 45, w = 2.6;
+  for (let k = 0; k < N; k++) {
+    const lz = -L / 2 + (k + .5) * L / N, h = 3.2 - k * .34, [x, z] = at(0, lz);
+    G.box(x, h / 2, z, w + 1.4, h, L / N + .05, M_.concrete, rot, M_.concreteTop);
+    WATERS.push({ type: 'poly', y: h + .03, pts: [[-w / 2, lz - L / N / 2 + .25], [w / 2, lz - L / N / 2 + .25], [w / 2, lz + L / N / 2], [-w / 2, lz + L / N / 2]].map(([a, b]) => at(a, b)) });
+    if (k < N - 1) { const [fx, fz] = at(0, lz + L / N / 2); G.box(fx, h - .17, fz, w, .34, .06, lin('#DDE7EA'), rot); }
+  }
+  for (let i = 0; i < 11; i++) { const lz = -L / 2 + 2 + i * 4.1, side = i % 2 ? 1 : -1, [x, z] = at(side * (4.6 + hash(i, 2) * 2.5), lz), h = 4 + hash(i, 9) * 9;
+    G.box(x, h / 2, z, 1.8 + hash(i, 4), h, 1.8 + hash(i, 5), M_.mirrorBlack, rot + hash(i, 7) * .3, lin('#2A2E33')); }
+};
 
 // the colonnade pavilion's pool (rotated with its site plan)
 WATERS.push({ type: 'poly', pts: [[POOL.x0, POOL.z0], [POOL.x0, POOL.z1], [POOL.x1, POOL.z1], [POOL.x1, POOL.z0]].map(([x, z]) => toWorld(x, z)) });
