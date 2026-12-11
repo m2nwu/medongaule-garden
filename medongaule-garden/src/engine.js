@@ -115,9 +115,9 @@ const KEYS = [
   [0.040, [-40, 105, 470], [-80, 0, 300]],        // descend toward the sculpture garden
   [0.070, [-124, 30, 348], [-80, 0, 292]],        // H  the diamond of marble sculptures
   [0.095, [-80, 1.8, 318], [-80, 2.6, 288]],      //    at eye level on the flagstone path
-  [0.118, [-80, 9.5, 294], [-78, 2, 266]],
-  [0.135, [-6, 18, 380],   [50, 3, 352]],
-  [0.150, [50.4, 2.6, 364], [50, 2.2, 336]],      // P  up the sleeper path between the wisteria
+  [0.118, [-74, 22, 304],  [-60, 2, 270]],
+  [0.135, [-6, 28, 386],   [50, 3, 352]],
+  [0.150, [50.4, 2.6, 360], [50, 2.2, 334]],      // P  up the sleeper path between the wisteria
   [0.165, [50, 1.8, 344],  [50, 2.4, 320]],       //    between the two pagoda stones, through the doorway
   [0.180, [80, 15, 302],   [50, 3, 300]],         //    over the wisteria to the ring of canopies
   [0.195, [52.8, 1.8, 293], [48.8, 2.2, 273]],    // D  under the canopy, where the mirrors lose you
@@ -969,9 +969,9 @@ function uberRamp() {
     stone(s.x - 6.5, s.z + 11, 6.2, 2.0, lin('#C9C3B6'), .08);     // 석가탑 — granite
     stone(s.x + 6.5, s.z + 11, 5.4, 2.2, lin('#8A857C'), -.12);    // 다보탑 — darker stone
     // the sleeper path, climbing gently out of the court to the south between two wisteria rows
-    for (let i = 0; i < 26; i++) { const z = s.z + 22.5 + i * 1.05, y = .14;
+    for (let i = 0; i < 18; i++) { const z = s.z + 22.5 + i * 1.05, y = .14;
       G.box(s.x + (hash(i, 3) - .5) * .25, y, z, 2.6, .18, .55, lin('#A7A39A'), (hash(i, 7) - .5) * .06); }
-    for (const e of [-1, 1]) for (let i = 0; i < 9; i++) { const x = s.x + e * 3.4, z = s.z + 23 + i * 3.1;
+    for (const e of [-1, 1]) for (let i = 0; i < 7; i++) { const x = s.x + e * 3.4, z = s.z + 23 + i * 2.7;
       G.kind = K.TRUNK; for (let k = 0; k < 4; k++) G.box(x + Math.sin(k * 1.7 + i) * .12, .4 + k * .75, z + Math.cos(k * 1.3 + i) * .1, .22, .8, .22, lin('#6B5A48'), k * .6);
       G.kind = K.STATIC; G.box(x - e * .6, 3.15, z, 1.6, .14, .18, lin('#6B5A48'));
       G.kind = K.LEAF; G.v = rnd(); G.blob(x - e * .7, 3.35, z, 1.15, .38, 1.5, jitter(lin('#5E8A35'), .2), .25, 0);
